@@ -146,9 +146,55 @@
 <ref refid="07658ade-70f8-11ec-aabc-f47b099bf663"/>
 </reflist>
 </ownedDiagram>
+<ownedType>
+<reflist>
+<ref refid="9703a9b4-f250-11f1-a459-346f24e84d00"/>
+<ref refid="9703a9b5-f250-11f1-b48a-346f24e84d00"/>
+<ref refid="9703a9b6-f250-11f1-a7df-346f24e84d00"/>
+<ref refid="9703a9b7-f250-11f1-9d04-346f24e84d00"/>
+<ref refid="9703a9b8-f250-11f1-9498-346f24e84d00"/>
+<ref refid="9703a9b9-f250-11f1-a32b-346f24e84d00"/>
+<ref refid="9703a9ba-f250-11f1-b07f-346f24e84d00"/>
+<ref refid="9703a9bb-f250-11f1-a539-346f24e84d00"/>
+<ref refid="9703a9bc-f250-11f1-a7e4-346f24e84d00"/>
+<ref refid="9703a9bd-f250-11f1-8e8b-346f24e84d00"/>
+<ref refid="9703a9be-f250-11f1-ac11-346f24e84d00"/>
+<ref refid="9703de28-f250-11f1-b178-346f24e84d00"/>
+<ref refid="9703de29-f250-11f1-900c-346f24e84d00"/>
+<ref refid="9703de2a-f250-11f1-93b3-346f24e84d00"/>
+<ref refid="9703de2b-f250-11f1-a26a-346f24e84d00"/>
+<ref refid="9703de2c-f250-11f1-9c51-346f24e84d00"/>
+<ref refid="9703de2d-f250-11f1-a645-346f24e84d00"/>
+<ref refid="9703de2e-f250-11f1-8c14-346f24e84d00"/>
+<ref refid="9703de2f-f250-11f1-b1be-346f24e84d00"/>
+</reflist>
+</ownedType>
 <owningPackage>
 <ref refid="658aa470-6714-11ec-ba25-0456e5e540ed"/>
 </owningPackage>
+<packagedElement>
+<reflist>
+<ref refid="9703a9b4-f250-11f1-a459-346f24e84d00"/>
+<ref refid="9703a9b5-f250-11f1-b48a-346f24e84d00"/>
+<ref refid="9703a9b6-f250-11f1-a7df-346f24e84d00"/>
+<ref refid="9703a9b7-f250-11f1-9d04-346f24e84d00"/>
+<ref refid="9703a9b8-f250-11f1-9498-346f24e84d00"/>
+<ref refid="9703a9b9-f250-11f1-a32b-346f24e84d00"/>
+<ref refid="9703a9ba-f250-11f1-b07f-346f24e84d00"/>
+<ref refid="9703a9bb-f250-11f1-a539-346f24e84d00"/>
+<ref refid="9703a9bc-f250-11f1-a7e4-346f24e84d00"/>
+<ref refid="9703a9bd-f250-11f1-8e8b-346f24e84d00"/>
+<ref refid="9703a9be-f250-11f1-ac11-346f24e84d00"/>
+<ref refid="9703de28-f250-11f1-b178-346f24e84d00"/>
+<ref refid="9703de29-f250-11f1-900c-346f24e84d00"/>
+<ref refid="9703de2a-f250-11f1-93b3-346f24e84d00"/>
+<ref refid="9703de2b-f250-11f1-a26a-346f24e84d00"/>
+<ref refid="9703de2c-f250-11f1-9c51-346f24e84d00"/>
+<ref refid="9703de2d-f250-11f1-a645-346f24e84d00"/>
+<ref refid="9703de2e-f250-11f1-8c14-346f24e84d00"/>
+<ref refid="9703de2f-f250-11f1-b1be-346f24e84d00"/>
+</reflist>
+</packagedElement>
 </UML:Package>
 <UML:Package id="d500175a-70f5-11ec-aabc-f47b099bf663">
 <name>
@@ -332,6 +378,11 @@
 <name>
 <val>Logical Requirements</val>
 </name>
+<ownedPresentation>
+<reflist>
+<ref refid="6ae34bfb-f251-11f1-96b9-346f24e84d00"/>
+</reflist>
+</ownedPresentation>
 <presentation>
 <reflist>
 <ref refid="988c3acc-f1a5-11ed-9d61-f47b099bf663"/>
@@ -4803,5 +4854,353 @@
 <ref refid="5a55472b-e74b-11f1-8154-346f24e84d00"/>
 </type>
 </UML:Property>
+<SysML:Requirement id="9703a9b4-f250-11f1-a459-346f24e84d00">
+<externalId>
+<val>ota-stk-1</val>
+</externalId>
+<name>
+<val>Cost reduction</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The OTA system shall reduce warranty and recall costs associated with physical software updates by enabling remote software deployment over cellular networks.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9b5-f250-11f1-b48a-346f24e84d00">
+<externalId>
+<val>ota-stk-2</val>
+</externalId>
+<name>
+<val>User convenience</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>Vehicle owners/operators shall be able to schedule software updates during off-peak hours without requiring physical attendance at a service center.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9b6-f250-11f1-a7df-346f24e84d00">
+<externalId>
+<val>ota-stk-3</val>
+</externalId>
+<name>
+<val>Regulatory compliance</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The OTA system shall comply with applicable cybersecurity, software update, and data protection regulations, including UNECE R155/R156 and GDPR, and applicable requirements of ISO/SAE 21434.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9b7-f250-11f1-9d04-346f24e84d00">
+<externalId>
+<val>ota-stk-4</val>
+</externalId>
+<name>
+<val>Service availability</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The backend cloud infrastructure shall maintain a minimum service availability of 99.9% to support global fleet management.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9b8-f250-11f1-9498-346f24e84d00">
+<externalId>
+<val>ota-stk-5</val>
+</externalId>
+<name>
+<val>Safe recovery after update failure</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>In the event of a failed update, the system shall ensure that the asset remains in a safe, operational state through a fail-safe recovery mechanism.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9b9-f250-11f1-a32b-346f24e84d00">
+<externalId>
+<val>ota-sys-1</val>
+</externalId>
+<name>
+<val>Encryption at rest and in transit</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>All update packages, including firmware and software binaries, shall be encrypted at rest and in transit using industry-standard cryptography, such as AES-256 for encryption at rest and TLS 1.3 for transport protection.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9ba-f250-11f1-b07f-346f24e84d00">
+<externalId>
+<val>ota-sys-2</val>
+</externalId>
+<name>
+<val>Package authentication and integrity</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="6ae34bfb-f251-11f1-96b9-346f24e84d00"/>
+</reflist>
+</presentation>
+<text>
+<val>The system shall verify the digital signature and cryptographic hash of every software package before installation is permitted.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9bb-f250-11f1-a539-346f24e84d00">
+<externalId>
+<val>ota-sys-3</val>
+</externalId>
+<name>
+<val>Bandwidth optimization</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The OTA system shall support delta updates to minimize cellular data consumption and download times.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9bc-f250-11f1-a7e4-346f24e84d00">
+<externalId>
+<val>ota-sys-4</val>
+</externalId>
+<name>
+<val>Download interruption handling</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>If network connectivity is lost during a download, the system shall resume the download from the last successfully received block rather than restarting the entire download.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9bd-f250-11f1-8e8b-346f24e84d00">
+<externalId>
+<val>ota-sys-5</val>
+</externalId>
+<name>
+<val>Vehicle safety preconditions</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>Before initiating an update, the system shall verify vehicle/device safety preconditions, including ignition off, battery state of charge above 30%, and transmission in Park.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703a9be-f250-11f1-ac11-346f24e84d00">
+<externalId>
+<val>ota-comp-cloud-1</val>
+</externalId>
+<name>
+<val>Secure device registry</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The backend shall maintain a secure device registry tracking the software version, hardware configuration, and update status of each registered asset.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de28-f250-11f1-b178-346f24e84d00">
+<externalId>
+<val>ota-comp-cloud-2</val>
+</externalId>
+<name>
+<val>Update campaign management</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The backend shall support campaign management, allowing operators to target updates to specific geographic regions, vehicle models, or VIN cohorts.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de29-f250-11f1-900c-346f24e84d00">
+<externalId>
+<val>ota-comp-client-1</val>
+</externalId>
+<name>
+<val>Dual-bank memory and fallback</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The OTA Client shall manage dual-bank memory storage using A/B partitioning to allow background flashing and fallback to the previous working software version upon failure.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2a-f250-11f1-93b3-346f24e84d00">
+<externalId>
+<val>ota-comp-client-2</val>
+</externalId>
+<name>
+<val>User notifications</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The client shall notify the user through the Human-Machine Interface (HMI) regarding update availability, progress, and completion status.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2b-f250-11f1-a26a-346f24e84d00">
+<externalId>
+<val>ota-comp-hsm-1</val>
+</externalId>
+<name>
+<val>Secure storage of cryptographic material</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>Private cryptographic keys and root certificates shall be stored securely within a dedicated hardware security anchor resistant to side-channel attacks.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2c-f250-11f1-9c51-346f24e84d00">
+<externalId>
+<val>ota-unit-manifest-1</val>
+</externalId>
+<name>
+<val>Manifest validation</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The ManifestParser module shall validate the JSON/XML update manifest against the defined schema and reject files containing unauthorized metadata fields within 10 ms.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2d-f250-11f1-a645-346f24e84d00">
+<externalId>
+<val>ota-unit-crypto-2</val>
+</externalId>
+<name>
+<val>Digital signature verification</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The SignatureVerifier function shall compute the SHA-256 hash of the incoming binary and verify the corresponding RSA-4096 or ECDSA digital signature provided in the header using a trusted public key.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2e-f250-11f1-8c14-346f24e84d00">
+<externalId>
+<val>ota-unit-decomp-3</val>
+</externalId>
+<name>
+<val>Delta package reconstruction</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The DeltaDecompressor module shall apply binary patch algorithms, such as BSDiff, to reconstruct the target binary in RAM or temporary storage without data corruption.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="9703de2f-f250-11f1-b1be-346f24e84d00">
+<externalId>
+<val>ota-unit-flash-4</val>
+</externalId>
+<name>
+<val>Flash write verification and retries</val>
+</name>
+<owningPackage>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</owningPackage>
+<package>
+<ref refid="cca1054c-70f5-11ec-aabc-f47b099bf663"/>
+</package>
+<text>
+<val>The FlashDriverManager shall write verified blocks to the inactive memory partition and return an error code if write verification still fails after three retries.</val>
+</text>
+</SysML:Requirement>
+<SysML:RequirementItem id="6ae34bfb-f251-11f1-96b9-346f24e84d00">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 35.0, 108.0)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>865.0</val>
+</width>
+<height>
+<val>144.0</val>
+</height>
+<diagram>
+<ref refid="07658ade-70f8-11ec-aabc-f47b099bf663"/>
+</diagram>
+<subject>
+<ref refid="9703a9ba-f250-11f1-b07f-346f24e84d00"/>
+</subject>
+</SysML:RequirementItem>
 </model>
 </gaphor>
