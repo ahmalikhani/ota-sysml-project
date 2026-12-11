@@ -1,0 +1,273 @@
+[DOCUMENT]
+TITLE: OTA Component Requirements
+
+[GRAMMAR]
+IMPORT_FROM_FILE: course.sgra
+
+[[SECTION]]
+TITLE: Communication software component
+
+[REQUIREMENT]
+UID: OTA-SW-001
+TITLE: Receive cloud package data
+STATEMENT: >>>
+When a cloud package message is received, the Communication component shall pass the complete package payload to the package reception component
+<<<
+RATIONALE: >>>
+Implements the Communication block's updatePackage reception and downloadedPackage output.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-001
+
+[REQUIREMENT]
+UID: OTA-SW-002
+TITLE: Transmit update result
+STATEMENT: >>>
+When an SW update process finishes, the Communication software component shall send the update result and software version information back to the OEM Cloud Server.
+<<<
+RATIONALE: >>>
+Implements the result/version return interface.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-003
+
+[REQUIREMENT]
+UID: OTA-SW-003
+TITLE: Detect transfer error
+STATEMENT: >>>
+If a package transfer reports an error, then the Communication software component shall notify the UpdateController interface.
+<<<
+RATIONALE: >>>
+communication failure response.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-004
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: PackageStorage software component
+
+[REQUIREMENT]
+UID: OTA-SW-004
+TITLE: Store package payload
+STATEMENT: >>>
+When a complete package payload is received, the PackageStorage software component shall store it in the package storage area.
+<<<
+RATIONALE: Realizes package storage for later verification.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-006
+
+[REQUIREMENT]
+UID: OTA-SW-005
+TITLE: Stored package Availability
+STATEMENT: >>>
+When storage succeeds, the PackageStorage software component shall shall make package available to SecurityVerifier for security checking.
+<<<
+RATIONALE: >>>
+Realizes the storedPackage flow.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-007
+
+[REQUIREMENT]
+UID: OTA-SW-006
+TITLE: Check storage capacity
+STATEMENT: >>>
+Before storing a package, the PackageStorage software component shall compare the package size with available storage capacity.
+<<<
+RATIONALE: >>>
+Checks the PackageStorage capacity in MB.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-008
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: SecurityVerifier software component
+
+[REQUIREMENT]
+UID: OTA-SW-007
+TITLE: Check package authenticity
+STATEMENT: >>>
+When a stored package is submitted, the SecurityVerifier software component shall execute the configured package authenticity and integrity checks.
+<<<
+RATIONALE: >>>
+Implements package verification
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-011
+
+[REQUIREMENT]
+UID: OTA-SW-008
+TITLE: Release verified package
+STATEMENT: >>>
+When all configured verification checks succeed, the SecurityVerifier software component shall publish verifiedPackage to UpdateController.
+<<<
+RATIONALE: Realizes the verifiedPackage flow.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-012
+
+[REQUIREMENT]
+UID: OTA-SW-009
+TITLE: Reject failed verification
+STATEMENT: >>>
+If any configured verification check fails, then the SecurityVerifier software component shall block release of the package and report the failure.
+<<<
+RATIONALE: Prevents unverified package installation.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-013
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: SafetyMonitor software component
+
+[REQUIREMENT]
+UID: OTA-SW-010
+TITLE: Read vehicle state input
+STATEMENT: >>>
+While an update is being prepared, the SafetyMonitor software component shall acquire the vehicleState input from the Vehicle System
+<<<
+RATIONALE: >>>
+Implements vehicleState monitoring.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-016
+
+[REQUIREMENT]
+UID: OTA-SW-011
+TITLE: Evaluate battery threshold
+STATEMENT: >>>
+When evaluating installation readiness, the SafetyMonitor software component shall compare the reported battery SOC with minBatterySOC.
+<<<
+RATIONALE: >>>
+Determine whether the vehicle has sufficient battery charge to safely proceed with the OTA update.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[REQUIREMENT]
+UID: OTA-SW-012
+TITLE: Publish safety decision
+STATEMENT: >>>
+When all configured safety conditions are satisfied, the SafetyMonitor software component shall publish safeToInstall to UpdateController.
+<<<
+RATIONALE: >>>
+Determine whether the vehicle conditions are suitable for proceeding with the OTA update installation.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: UpdateController software component
+
+[REQUIREMENT]
+UID: OTA-SW-013
+TITLE: Check installation prerequisites
+STATEMENT: >>>
+Before sending programmingData, the UpdateController software component shall check that verifiedPackage, safeToInstall and userConsent are available and valid.
+<<<
+RATIONALE: Coordinates the three required inputs shown in the IBD.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-021
+
+[REQUIREMENT]
+UID: OTA-SW-014
+TITLE: Transfer programming data
+STATEMENT: >>>
+When installation prerequisites are satisfied, the UpdateController software component shall transfer programmingData to the Target ECU interface.
+<<<
+RATIONALE: Implements the programmingData flow.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-023
+
+[REQUIREMENT]
+UID: OTA-SW-015
+TITLE: Publish update status
+STATEMENT: >>>
+When the update state changes, the UpdateController software component shall publish the corresponding update Status to Driver.
+<<<
+RATIONALE: >>>
+Implements the update Status.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-024
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: RecoveryManager software component
+
+[REQUIREMENT]
+UID: OTA-SW-016
+TITLE: Start recovery handling
+STATEMENT: >>>
+When failureEvent is received, the RecoveryManager software component shall start the configured recovery procedure.
+<<<
+RATIONALE: Implements failureEvent handling.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-028
+
+[REQUIREMENT]
+UID: OTA-SW-017
+TITLE: Process recovery request
+STATEMENT: >>>
+When a recovery request is received from UpdateController, the RecoveryManager software component shall execute the configured recovery procedure.
+<<<
+RATIONALE: >>>
+Supports recovery handling;
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-029
+
+[REQUIREMENT]
+UID: OTA-SW-018
+TITLE: Report recovery failure
+STATEMENT: >>>
+If the recovery procedure fails, then the RecoveryManager software component shall return a recovery failure indication to UpdateController.
+<<<
+RATIONALE: Implements recovery failure reporting.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-031
+
+[[/SECTION]]

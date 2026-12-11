@@ -1,0 +1,86 @@
+[DOCUMENT]
+TITLE: OTA Unit Requirements
+
+[GRAMMAR]
+IMPORT_FROM_FILE: course.sgra
+
+[[SECTION]]
+TITLE: UpdateController installation authorization
+
+[REQUIREMENT]
+UID: OTA-UNIT-001
+TITLE: Evaluate installation authorization
+STATEMENT: >>>
+The function evaluate_installation_authorization(verified_package, safe_to_install, user_consent) shall return true only when all three inputs are true or valid.
+<<<
+RATIONALE: >>>
+Installation prerequisite check.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-013
+
+[REQUIREMENT]
+UID: OTA-UNIT-002
+TITLE: Reject missing consent
+STATEMENT: >>>
+The function evaluate_installation_authorization(verified_package, safe_to_install, user_consent) shall return false when user_consent is false or absent.
+<<<
+RATIONALE: Ensures installation does not proceed without driver consent.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-013
+
+[REQUIREMENT]
+UID: OTA-UNIT-003
+TITLE: Reject unsafe vehicle state
+STATEMENT: >>>
+The function evaluate_installation_authorization(verified_package, safe_to_install, user_consent) shall return false when safe_to_install is false or absent.
+<<<
+RATIONALE: Ensures installation is not authorized without a safety approval.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-013
+
+[REQUIREMENT]
+UID: OTA-UNIT-004
+TITLE: Reject unverified package
+STATEMENT: >>>
+The function evaluate_installation_authorization(verified_package, safe_to_install, user_consent) shall return false when verified_package is false or absent.
+<<<
+RATIONALE: Ensures only a verified package can be authorized for installation.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-013
+
+[REQUIREMENT]
+UID: OTA-UNIT-005
+TITLE: Create programming request
+STATEMENT: >>>
+The function create_programming_request(package_id, authorization) shall return a programming request containing package_id only when authorization is true.
+<<<
+RATIONALE: >>>
+function ensures that programming data is generated only after installation authorization is granted, preventing unauthorized software packages from being sent to the Target ECU.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-014
+
+[REQUIREMENT]
+UID: OTA-UNIT-006
+TITLE: Block programming request without authorization
+STATEMENT: >>>
+The function create_programming_request(package_id, authorization) shall return no programming request when authorization is false.
+<<<
+RATIONALE: Prevents programming data from being issued without installation authorization.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SW-014
+
+[[/SECTION]]

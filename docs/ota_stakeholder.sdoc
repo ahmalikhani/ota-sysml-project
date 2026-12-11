@@ -1,0 +1,112 @@
+[DOCUMENT]
+TITLE: OTA Stakeholder Requirements
+
+[GRAMMAR]
+IMPORT_FROM_FILE: course.sgra
+
+[[SECTION]]
+TITLE: Driver / HMI
+
+[REQUIREMENT]
+UID: OTA-STK-002
+TITLE: Driver informed of update progress
+STATEMENT: >>>
+The driver shall be able to view the current status of an OTA update.
+<<<
+RATIONALE: >>>
+Information about software update to driver
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-003
+TITLE: Driver consent
+STATEMENT: >>>
+The driver shall be able to provide consent before an OTA update is installed.
+<<<
+RATIONALE: >>>
+User consent from Driver
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-004
+TITLE: Driver informed of update result
+STATEMENT: >>>
+The driver shall be informed whether the OTA update completed successfully or failed.
+<<<
+RATIONALE: The driver needs an understandable outcome of the update process.
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-005
+TITLE: Driver recovery request
+STATEMENT: >>>
+The driver shall be able to request recovery through the HMI when recovery is required.
+<<<
+RATIONALE: >>>
+way to handle recovery when SW update fails.
+<<<
+VERIFICATION: Demonstration
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: OEM Cloud Service
+
+[REQUIREMENT]
+UID: OTA-STK-006
+TITLE: Provide update package
+STATEMENT: >>>
+The OEM Cloud Server shall be able to provide an update package to the vehicle OTA Update Manager.
+<<<
+RATIONALE: >>>
+Enables the OEM Cloud Server to deliver software update packages to the vehicle's OTA Update Manager
+<<<
+VERIFICATION: Test
+
+[REQUIREMENT]
+UID: OTA-STK-007
+TITLE: Receive update result
+STATEMENT: >>>
+The OEM Cloud Server shall receive the result of an OTA update, allowing it to track whether the vehicle update was completed successfully or encountered a failure.
+<<<
+RATIONALE: >>>
+Enables the OEM Cloud Server to receive feedback on the outcome of the OTA update process
+<<<
+VERIFICATION: Test
+
+[REQUIREMENT]
+UID: OTA-STK-008
+TITLE: Receive software version
+STATEMENT: >>>
+The OEM Cloud Server shall receive the vehicle software version information.
+<<<
+RATIONALE: >>>
+Enables the OEM Cloud Server to obtain the currently installed software version
+<<<
+VERIFICATION: Test
+
+[REQUIREMENT]
+UID: OTA-STK-009
+TITLE: Reject untrusted software
+STATEMENT: >>>
+The OEM OTA service shall ensure that update packages can be subjected to security verification by the vehicle.
+<<<
+RATIONALE: >>>
+Verifies the package
+<<<
+VERIFICATION: Analysis
+
+[REQUIREMENT]
+UID: OTA-STK-010
+TITLE: Recover from update failure
+STATEMENT: >>>
+The OEM OTA service shall support a vehicle update process that reports update failures for recovery handling.
+<<<
+RATIONALE: >>>
+failureEvent and RecoveryManager.
+<<<
+VERIFICATION: Analysis
+
+[[/SECTION]]

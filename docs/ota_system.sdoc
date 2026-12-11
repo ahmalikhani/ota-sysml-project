@@ -1,0 +1,467 @@
+[DOCUMENT]
+TITLE: OTA System Requirements
+
+[GRAMMAR]
+IMPORT_FROM_FILE: course.sgra
+
+[[SECTION]]
+TITLE: Communication
+
+[REQUIREMENT]
+UID: OTA-SYS-001
+TITLE: Receive update package
+STATEMENT: >>>
+When the OEM Cloud Server sends an updatePackage, the Communication block shall receive the update package.
+<<<
+RATIONALE: >>>
+Enables the Communication block to receive software update packages from the OEM Cloud Server for further processing and storage by the OTA Update Manager.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-006
+
+[REQUIREMENT]
+UID: OTA-SYS-002
+TITLE: Forward downloaded package
+STATEMENT: >>>
+When an update package has been received, the Communication block shall forward downloadedPackage to PackageStorage.
+<<<
+RATIONALE: PackageStorage requires the downloaded package for storage.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-006
+
+[REQUIREMENT]
+UID: OTA-SYS-003
+TITLE: Return update result and version
+STATEMENT: >>>
+When an update result and version are available, the Communication block shall transmit updateResult and result/version information to the OEM Cloud Server.
+<<<
+RATIONALE: >>>
+Enables the Communication block to send the OTA update outcome and software version information to the OEM Cloud Server, allowing the server to monitor the update status of the vehicle.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-007
+
+[REQUIREMENT]
+UID: OTA-SYS-004
+TITLE: Report communication failure
+STATEMENT: >>>
+If communication with the OEM Cloud Server fails during package transfer, then the Communication block shall report the failure to UpdateController.
+<<<
+RATIONALE: Communication failure must be visible to the update coordinator; failure handling is inferred from the architecture.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-005
+TITLE: Preserve received package data
+STATEMENT: >>>
+When a package transfer completes, the Communication block shall provide the received package data without changing its content to PackageStorage.
+<<<
+RATIONALE: Package integrity must be preserved between download and storage; detailed integrity checks are assigned to SecurityVerifier.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-006
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: PackageStorage
+
+[REQUIREMENT]
+UID: OTA-SYS-006
+TITLE: Store downloaded package
+STATEMENT: >>>
+When PackageStorage receives downloadedPackage, it shall store the package for subsequent verification.
+<<<
+RATIONALE: >>>
+enables PackageStorage to receive and store the software update package from the Communication block and making it available for verification.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-006
+
+[REQUIREMENT]
+UID: OTA-SYS-007
+TITLE: Provide stored package
+STATEMENT: >>>
+When a package has been stored, PackageStorage shall provide storedPackage to SecurityVerifier.
+<<<
+RATIONALE: >>>
+Enables SecurityVerifier to access the software update package saved by PackageStorage
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-008
+TITLE: Report insufficient capacity
+STATEMENT: >>>
+If the downloaded package exceeds available storage capacity, then PackageStorage shall report a storage failure to UpdateController.
+<<<
+RATIONALE: >>>
+ensures that PackageStorage can accommodate the downloaded software update package, if not report storage failure
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-009
+TITLE: Retain package during verification
+STATEMENT: >>>
+While package verification is in progress, PackageStorage shall retain the stored package for access by SecurityVerifier.
+<<<
+RATIONALE: The verifier needs access to the stored package during verification.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-010
+TITLE: Prevent invalid storage completion
+STATEMENT: >>>
+If PackageStorage cannot complete storage, then it shall not provide storedPackage as a successfully stored package.
+<<<
+RATIONALE: A failed storage operation must not be represented as a successful storage result.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: SecurityVerifier
+
+[REQUIREMENT]
+UID: OTA-SYS-011
+TITLE: Verify stored package
+STATEMENT: >>>
+When SecurityVerifier receives storedPackage, it shall verify the package before the package is passed to UpdateController.
+<<<
+RATIONALE: >>>
+Verify the New Updated SW
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-012
+TITLE: Provide verified package
+STATEMENT: >>>
+When package verification succeeds, SecurityVerifier shall provide verifiedPackage to UpdateController.
+<<<
+RATIONALE: >>>
+Enables UpdateController to receive the successfully verified software update package from SecurityVerifier
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-013
+TITLE: Reject invalid package
+STATEMENT: >>>
+If package verification fails, then SecurityVerifier shall reject the package and report verification failure to UpdateController.
+<<<
+RATIONALE: Unverified packages must not proceed to installation.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-014
+TITLE: Complete verification within defined limit
+STATEMENT: >>>
+When SecurityVerifier starts package verification, it shall complete the verification within the configured verifyTime limit.
+<<<
+RATIONALE: >>>
+maximum time allowed for SecurityVerifier to complete package verification
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[REQUIREMENT]
+UID: OTA-SYS-015
+TITLE: Do not release unverified package
+STATEMENT: >>>
+If package verification has not succeeded, then SecurityVerifier shall not provide verifiedPackage to UpdateController.
+<<<
+RATIONALE: >>>
+preventing invalid or unverified packages from proceeding to the installation stage
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-009
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: SafetyMonitor
+
+[REQUIREMENT]
+UID: OTA-SYS-016
+TITLE: Monitor vehicle state
+STATEMENT: >>>
+While an OTA update is being prepared, SafetyMonitor shall monitor vehicleState received from the Vehicle State System.
+<<<
+RATIONALE: >>>
+Checks whether the vehicle is in a suitable state for the OTA update process
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-017
+TITLE: Provide safe-to-install indication
+STATEMENT: >>>
+When vehicle state satisfies the defined installation safety conditions, SafetyMonitor shall provide safeToInstall to UpdateController.
+<<<
+RATIONALE: >>>
+Checks for installation safety conditions.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-018
+TITLE: Withhold approval in unsafe state
+STATEMENT: >>>
+If vehicle state does not satisfy the installation safety conditions, then SafetyMonitor shall withhold safeToInstall.
+<<<
+RATIONALE: Installation must not be approved under unsuitable vehicle conditions.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-019
+TITLE: Check minimum battery state of charge
+STATEMENT: >>>
+When assessing installation safety, SafetyMonitor shall compare the available battery state of charge with the configured minBatterySOC threshold.
+<<<
+RATIONALE: >>>
+compare the available battery state of charge with threshold
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-020
+TITLE: Report unavailable vehicle state
+STATEMENT: >>>
+If vehicleState is unavailable or invalid, then SafetyMonitor shall not provide safeToInstall.
+<<<
+RATIONALE: An unknown vehicle state cannot establish that installation is safe.
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: UpdateController
+
+[REQUIREMENT]
+UID: OTA-SYS-021
+TITLE: Coordinate update process
+STATEMENT: >>>
+When verifiedPackage is received, UpdateController shall coordinate the update process using the installation safety decision and driver consent.
+<<<
+RATIONALE: >>>
+Determine whether the software update is verified, the vehicle is in a safe condition and driver approval has been granted before proceeding with the installation.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-022
+TITLE: Receive ECU status
+STATEMENT: >>>
+When Target ECU provides ECU status, UpdateController shall receive the status to monitor the update process.
+<<<
+RATIONALE: >>>
+To track the progress and outcome of the software installation process
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-002
+
+[REQUIREMENT]
+UID: OTA-SYS-023
+TITLE: Send programming data
+STATEMENT: >>>
+When installation is permitted, UpdateController shall send programmingData to Target ECU.
+<<<
+RATIONALE: >>>
+Enables the Target ECU to perform the software installation.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-006
+
+[REQUIREMENT]
+UID: OTA-SYS-024
+TITLE: Report update status
+STATEMENT: >>>
+When the OTA update status changes, UpdateController shall provide updateStatus to Driver.
+<<<
+RATIONALE: >>>
+Update Status information shared to Driver
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-002
+
+[REQUIREMENT]
+UID: OTA-SYS-025
+TITLE: Handle update failure
+STATEMENT: >>>
+If an update failure occurs, then UpdateController shall send failureEvent to RecoveryManager.
+<<<
+RATIONALE: >>>
+An Event implemented to handle failure.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-026
+TITLE: Receive driver consent
+STATEMENT: >>>
+When the driver provides userConsent through HMI, UpdateController shall receive the consent information before installation.
+<<<
+RATIONALE: >>>
+userConsent as an input from Driver.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-003
+
+[REQUIREMENT]
+UID: OTA-SYS-027
+TITLE: Receive recovery request
+STATEMENT: >>>
+When Driver / HMI provides recoveryRequest, UpdateController shall receive the request for recovery handling.
+<<<
+RATIONALE: >>>
+Initiate the appropriate recovery handling process by the driver.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-005
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: RecoveryManager
+
+[REQUIREMENT]
+UID: OTA-SYS-028
+TITLE: Handle failure event
+STATEMENT: >>>
+When RecoveryManager receives failureEvent from UpdateController, it shall initiate the recovery handling process.
+<<<
+RATIONALE: >>>
+Recovery handling process.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-029
+TITLE: Handle driver recovery request
+STATEMENT: >>>
+When UpdateController forwards a recovery request, RecoveryManager shall process the request.
+<<<
+RATIONALE: >>>
+recovery handling process
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-005
+
+[REQUIREMENT]
+UID: OTA-SYS-030
+TITLE: Report recovery outcome
+STATEMENT: >>>
+When recovery handling completes, RecoveryManager shall provide the recovery outcome to UpdateController.
+<<<
+RATIONALE: >>>
+To determine whether the recovery process was completed successfully or failed, allowing it to take the appropriate next action in the OTA update process.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-031
+TITLE: Report recovery failure
+STATEMENT: >>>
+If recovery cannot be completed, then RecoveryManager shall report recovery failure to UpdateController.
+<<<
+RATIONALE: >>>
+It allows to take the appropriate next action in the OTA update process.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[REQUIREMENT]
+UID: OTA-SYS-032
+TITLE: Respect recovery timeout
+STATEMENT: >>>
+While recovery is in progress, RecoveryManager shall complete the recovery operation within the configured recoveryTimeout limit.
+<<<
+RATIONALE: >>>
+Defines the maximum time allowed for RecoveryManager to complete the recovery operation
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-010
+
+[[/SECTION]]
