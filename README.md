@@ -58,7 +58,21 @@ This command checks without modifying the model. Save and close Gaphor before ap
 | Read OTA diagnostics | OTA-STK-015 to 017 | OTA-SYS-037 to 039 | UpdateController |
 | Request local reinstallation | OTA-STK-018 | OTA-SYS-040, 041 | UpdateController |
 
-The nine new satisfy links are stored in the model. The Vertical Slice diagram still shows the original four links. Workshop interfaces in the IBD remain to be defined.
+The nine new satisfy links are stored in the model. The Vertical Slice diagram still shows the original four links. The BDD shows Driver / HMI and Workshop Diagnostic Tool as external blocks associated with UpdateController. The Service Technician uses the workshop tool.
+
+#### Driver and workshop interfaces
+
+| From | To | IBD connector | Payload or action | OTA-SYS IDs |
+|---|---|---|---|---|
+| UpdateController | Driver / HMI | updateStatus | Duration in minutes and temporary feature unavailability | 033, 034 |
+| Driver / HMI | UpdateController | scheduleOrPostpone | Selected start time or postponement | 035, 036 |
+| Driver / HMI | UpdateController | userConsent | Fresh approval for the verified package | 035, 040, 041 |
+| Workshop Diagnostic Tool | UpdateController | diagnosticRequest | Authorised version, fault or log query | 037-039 |
+| UpdateController | Workshop Diagnostic Tool | diagnosticResponse | Version history, fault records or installation events | 037-039 |
+| Workshop Diagnostic Tool | UpdateController | localReinstallRequest | Recovery request for a failed attempt and ECU | 040, 041 |
+| UpdateController | RecoveryManager | recoveryRequest | Forward only after authorisation, attempt/ECU match, package compatibility and verification, safety approval and current consent | 040, 041 |
+
+Directions are documented here for the named IBD connectors. These are not formal SysML ItemFlow elements. Ineligible workshop requests are rejected by UpdateController.
 
 The model contains 82 requirements, 65 deriveReqt relationships and 13 satisfy relationships. These links document model traceability; they are not evidence of executed verification tests.
 
