@@ -37,6 +37,8 @@
 <ref refid="05af246c-013f-4235-a28c-1c86e00f88b6"/>
 <ref refid="ee51b4c2-a9f2-4e81-a96a-9fdaeebbc77a"/>
 <ref refid="592a7804-1dea-4a13-8810-b08d025a1a76"/>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
 </reflist>
 </ownedType>
 <packagedElement>
@@ -60,6 +62,8 @@
 <ref refid="05af246c-013f-4235-a28c-1c86e00f88b6"/>
 <ref refid="ee51b4c2-a9f2-4e81-a96a-9fdaeebbc77a"/>
 <ref refid="592a7804-1dea-4a13-8810-b08d025a1a76"/>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
 </reflist>
 </packagedElement>
 </UML:Package>
@@ -220,6 +224,13 @@ requirement[name="Create programming request"] {
 requirement[name="Block programming request without authorization"] {
   background-color: rgba(61, 56, 70, 1.0);
 }
+usecase[name="Read OTA diagnostics"] {
+  background-color: rgba(246, 97, 81, 1.0);
+}
+
+usecase[name="Request local reinstallation"] {
+  background-color: rgba(246, 97, 81, 1.0);
+}
 </val>
 </styleSheet>
 </Core:StyleSheet>
@@ -241,6 +252,8 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="d133987d-6aef-4f40-8892-91ba0cef0d30"/>
 <ref refid="75202db8-1d4a-4464-a548-08d05310de75"/>
 <ref refid="4f238daa-0671-41e9-addd-5eed65279c9b"/>
+<ref refid="c95e40ef-9c80-410c-a9d9-068b3755867e"/>
+<ref refid="4093aefe-f8d1-4f8e-ab28-4d569cecec51"/>
 <ref refid="fecf777a-2c92-4868-befe-b2182d27cbe3"/>
 <ref refid="6564ad19-3fa8-43eb-bf6e-0c6d0f9bcb0f"/>
 <ref refid="dd904de5-273b-4efc-aed5-f2dc3cce515a"/>
@@ -248,6 +261,7 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="11e892f0-6960-4ef1-834f-e4b7fcea15a2"/>
 <ref refid="d9a052ae-93c6-4f6e-bebb-759f8baeab16"/>
 <ref refid="b121fb57-d618-4831-9bd5-b19570bace4a"/>
+<ref refid="0f51e710-2d1a-4e92-a596-df79de140351"/>
 <ref refid="943362e3-8ebe-4b66-ad4f-7ede8e5d140b"/>
 <ref refid="e8968ee0-3c3e-45de-b3b0-52064cafd5d5"/>
 <ref refid="2b8033a9-e87a-4d59-ba4d-df9df82b5876"/>
@@ -257,6 +271,8 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="a0176a37-89bc-4422-abcc-5eb4476d8929"/>
 <ref refid="f662b933-fedf-484c-838a-45cfb7a25715"/>
 <ref refid="5e6db3e6-18f7-4e54-862e-3bd252758b53"/>
+<ref refid="fbfd0cb6-f299-4c0b-9326-3eface814f7f"/>
+<ref refid="b83072c2-34b4-4b99-bcce-fe53e5aff75b"/>
 </reflist>
 </ownedPresentation>
 </UML:Diagram>
@@ -725,6 +741,15 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="1aa366e5-f4e7-11f1-9273-141333e6843c"/>
 <ref refid="20577e29-f4e7-11f1-9611-141333e6843c"/>
 <ref refid="2d658cd6-f4e7-11f1-b35f-141333e6843c"/>
+<ref refid="d2e5d790-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5dc2c-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5e03c-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5e460-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5e956-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5ed84-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5f180-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5f77a-f5b4-11f1-9fff-59f1d1ded470"/>
+<ref refid="d2e5fb94-f5b4-11f1-9fff-59f1d1ded470"/>
 </reflist>
 </targetDirectedRelationshipPropertyPath_>
 </SysML:Block>
@@ -2427,6 +2452,8 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="e2cadd9b-9c67-40d9-9155-232b39cd5cba"/>
 <ref refid="67ffc436-6d1d-4f40-a190-5c503b30626d"/>
 <ref refid="1de5e027-c3cd-43a5-9244-080a69852aa4"/>
+<ref refid="38c286b8-7771-49c9-b500-e8e97ad43940"/>
+<ref refid="f2e99d5d-20d4-4581-a653-747361b0c1f9"/>
 </reflist>
 </ownedType>
 <packagedElement>
@@ -2436,6 +2463,8 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="e2cadd9b-9c67-40d9-9155-232b39cd5cba"/>
 <ref refid="67ffc436-6d1d-4f40-a190-5c503b30626d"/>
 <ref refid="1de5e027-c3cd-43a5-9244-080a69852aa4"/>
+<ref refid="38c286b8-7771-49c9-b500-e8e97ad43940"/>
+<ref refid="f2e99d5d-20d4-4581-a653-747361b0c1f9"/>
 </reflist>
 </packagedElement>
 <presentation>
@@ -2464,6 +2493,8 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="97287842-7e72-4bc7-962f-995fe023a7ed"/>
 <ref refid="d133987d-6aef-4f40-8892-91ba0cef0d30"/>
 <ref refid="75202db8-1d4a-4464-a548-08d05310de75"/>
+<ref refid="c95e40ef-9c80-410c-a9d9-068b3755867e"/>
+<ref refid="4093aefe-f8d1-4f8e-ab28-4d569cecec51"/>
 </reflist>
 </children>
 <diagram>
@@ -3668,6 +3699,23 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="9212eb88-f4e0-11f1-be06-141333e6843c"/>
 <ref refid="9212eb89-f4e0-11f1-a13d-141333e6843c"/>
 <ref refid="9212eb8a-f4e0-11f1-aa3d-141333e6843c"/>
+<ref refid="c3dd69d4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd6e66-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd6fba-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd70d2-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd71e0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd751e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7618-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd76fe-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd77e4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd78b6-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd799c-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7aa0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7b86-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7d8e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7e88-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7f82-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd8054-f5b4-11f1-8d0f-2d4f6755e6c1"/>
 </reflist>
 </ownedType>
 <owningPackage>
@@ -3740,6 +3788,23 @@ requirement[name="Block programming request without authorization"] {
 <ref refid="9212eb88-f4e0-11f1-be06-141333e6843c"/>
 <ref refid="9212eb89-f4e0-11f1-a13d-141333e6843c"/>
 <ref refid="9212eb8a-f4e0-11f1-aa3d-141333e6843c"/>
+<ref refid="c3dd69d4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd6e66-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd6fba-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd70d2-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd71e0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd751e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7618-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd76fe-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd77e4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd78b6-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd799c-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7aa0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7b86-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7d8e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7e88-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd7f82-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+<ref refid="c3dd8054-f5b4-11f1-8d0f-2d4f6755e6c1"/>
 </reflist>
 </packagedElement>
 <presentation>
@@ -3755,9 +3820,19 @@ requirement[name="Block programming request without authorization"] {
 <nestingPackage>
 <ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
 </nestingPackage>
+<ownedType>
+<reflist>
+<ref refid="7402f416-590f-40db-b4f6-68ade85bff93"/>
+</reflist>
+</ownedType>
 <owningPackage>
 <ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
 </owningPackage>
+<packagedElement>
+<reflist>
+<ref refid="7402f416-590f-40db-b4f6-68ade85bff93"/>
+</reflist>
+</packagedElement>
 </UML:Package>
 <UML:Package id="44b8f3fb-f4dd-11f1-9916-141333e6843c">
 <name>
@@ -5952,7 +6027,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>130.99999999999994</val>
+<val>122.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -5978,7 +6053,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>131.00000000000006</val>
+<val>104.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -6004,7 +6079,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>131.00000000000006</val>
+<val>104.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -6030,7 +6105,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>131.00000000000006</val>
+<val>122.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -6056,7 +6131,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>177.7337730294867</val>
+<val>122.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -6082,7 +6157,7 @@ requirement[name="Block programming request without authorization"] {
 <val>121.0</val>
 </width>
 <height>
-<val>177.7337730294867</val>
+<val>140.0</val>
 </height>
 <diagram>
 <ref refid="82a9072a-f4e1-11f1-b3dd-141333e6843c"/>
@@ -6537,6 +6612,756 @@ requirement[name="Block programming request without authorization"] {
 </presentation>
 <sourceContext>
 <ref refid="9212eb57-f4e0-11f1-bc07-141333e6843c"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Requirement id="c3dd69d4-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-011</val>
+</externalId>
+<name>
+<val>Estimated installation time</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When an update is pending, the OTA system shall display the estimated installation duration to the driver before requesting consent.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd6e66-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-012</val>
+</externalId>
+<name>
+<val>Temporary loss of functions</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When an update is pending, the OTA system shall show the driver which vehicle functions will be unavailable during installation.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd6fba-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-013</val>
+</externalId>
+<name>
+<val>Postpone a non-critical update</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When a non-critical update is pending, the OTA system shall allow the driver to defer installation until the vehicle is safely parked.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd70d2-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-014</val>
+</externalId>
+<name>
+<val>Schedule a future installation</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When a non-critical update is ready, the OTA system shall allow the driver to select a future installation time on the vehicle display.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd71e0-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-015</val>
+</externalId>
+<name>
+<val>Read ECU version history</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When an authorised service technician queries an ECU, the OTA system shall provide its installed software version and recorded version history through a workshop diagnostic tool.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd751e-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-016</val>
+</externalId>
+<name>
+<val>Read OTA fault codes</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When an authorised service technician requests OTA fault codes for an ECU, the OTA system shall make the recorded codes available through a workshop diagnostic tool.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7618-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-017</val>
+</externalId>
+<name>
+<val>Read installation logs</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>When an authorised service technician selects an update attempt, the OTA system shall provide its installation log through a workshop diagnostic tool.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd76fe-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-STK-018</val>
+</externalId>
+<name>
+<val>Request local recovery after OTA failure</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<text>
+<val>If an OTA installation fails, then the OTA system shall allow an authorised service technician to request local reinstallation of approved software on the affected ECU.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd77e4-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-033</val>
+</externalId>
+<name>
+<val>Display the duration estimate</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd8176-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When a pending update is presented for approval, UpdateController shall include the estimated installation duration in minutes in updateStatus sent to Driver / HMI.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd78b6-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-034</val>
+</externalId>
+<name>
+<val>List affected functions</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd82ac-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When preparing the approval screen, UpdateController shall include in updateStatus the list of temporarily unavailable functions from the update notice, or an explicit indication of none if the list is empty.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd799c-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-035</val>
+</externalId>
+<name>
+<val>Keep a deferred update pending</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd832e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>If the driver postpones a non-critical update, then UpdateController shall withhold programmingData until safeToInstall and fresh userConsent are both true for the verified package.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7aa0-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-036</val>
+</externalId>
+<name>
+<val>Enforce the selected start time</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd83b0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>If the driver selects a future installation time for a non-critical update, then UpdateController shall withhold programmingData for that update before the selected time.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7b86-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-037</val>
+</externalId>
+<name>
+<val>Return ECU version records</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd840a-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When an authorised workshop tool requests version history for an ECU, UpdateController shall return the active version and the recorded version changes for that ECU in chronological order.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7d8e-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-038</val>
+</externalId>
+<name>
+<val>Return OTA fault codes</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd845a-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When an authorised workshop tool queries OTA faults for an ECU, UpdateController shall return the OTA fault codes recorded for that ECU or an empty list if no codes are recorded.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7e88-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-039</val>
+</externalId>
+<name>
+<val>Return the selected installation log</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd84be-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When an authorised workshop tool requests an installation log by attempt identifier, UpdateController shall return the timestamp, ECU identifier, stage and outcome of each recorded event for that attempt.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd7f82-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-040</val>
+</externalId>
+<name>
+<val>Accept a controlled workshop recovery request</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd852c-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>When an authenticated technician with recovery permission requests local reinstallation for a failed attempt, UpdateController shall forward recoveryRequest to RecoveryManager only for the affected ECU with a compatible verified package, valid safeToInstall and current driver consent.</val>
+</text>
+</SysML:Requirement>
+<SysML:Requirement id="c3dd8054-f5b4-11f1-8d0f-2d4f6755e6c1">
+<externalId>
+<val>OTA-SYS-041</val>
+</externalId>
+<name>
+<val>Reject ineligible local reinstallation</val>
+</name>
+<owningPackage>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="bfcffa9c-f4dc-11f1-a06e-141333e6843c"/>
+</package>
+<targetDirectedRelationshipPropertyPath_>
+<reflist>
+<ref refid="c3dd8590-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</reflist>
+</targetDirectedRelationshipPropertyPath_>
+<text>
+<val>If a local reinstallation request lacks technician authorisation, a matching failed attempt and ECU, a verified compatible package, safety approval or current driver consent, then UpdateController shall reject the request.</val>
+</text>
+</SysML:Requirement>
+<SysML:DeriveReqt id="c3dd8176-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd69d4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd77e4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd82ac-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd6e66-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd78b6-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd832e-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd6fba-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd799c-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd83b0-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd70d2-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd7aa0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd840a-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd71e0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd7b86-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd845a-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd751e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd7d8e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd84be-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd7618-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd7e88-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd852c-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd76fe-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd7f82-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<SysML:DeriveReqt id="c3dd8590-f5b4-11f1-8d0f-2d4f6755e6c1">
+<sourceContext>
+<ref refid="c3dd76fe-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="c3dd8054-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</targetContext>
+</SysML:DeriveReqt>
+<UML:Actor id="7402f416-590f-40db-b4f6-68ade85bff93">
+<name>
+<val>Service Technician</val>
+</name>
+<owningPackage>
+<ref refid="24ecd321-f4dd-11f1-8ae9-141333e6843c"/>
+</owningPackage>
+<package>
+<ref refid="24ecd321-f4dd-11f1-8ae9-141333e6843c"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="0f51e710-2d1a-4e92-a596-df79de140351"/>
+</reflist>
+</presentation>
+</UML:Actor>
+<UML:ActorItem id="0f51e710-2d1a-4e92-a596-df79de140351">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 1133.0, 405.0)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>38.0</val>
+</width>
+<height>
+<val>60.0</val>
+</height>
+<diagram>
+<ref refid="dcab8e00-cdbe-4552-85b2-803c684b1122"/>
+</diagram>
+<subject>
+<ref refid="7402f416-590f-40db-b4f6-68ade85bff93"/>
+</subject>
+</UML:ActorItem>
+<UML:UseCase id="38c286b8-7771-49c9-b500-e8e97ad43940">
+<name>
+<val>Read OTA diagnostics</val>
+</name>
+<owningPackage>
+<ref refid="49c19700-b850-40f2-bc7c-6c30d4cbd3da"/>
+</owningPackage>
+<package>
+<ref refid="49c19700-b850-40f2-bc7c-6c30d4cbd3da"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="c95e40ef-9c80-410c-a9d9-068b3755867e"/>
+</reflist>
+</presentation>
+</UML:UseCase>
+<UML:UseCaseItem id="c95e40ef-9c80-410c-a9d9-068b3755867e">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 406.1221840614297, 354.12218406143)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>340.0</val>
+</width>
+<height>
+<val>65.0</val>
+</height>
+<diagram>
+<ref refid="dcab8e00-cdbe-4552-85b2-803c684b1122"/>
+</diagram>
+<parent>
+<ref refid="88feb0d4-40a8-42e6-b949-b58a106304cd"/>
+</parent>
+<subject>
+<ref refid="38c286b8-7771-49c9-b500-e8e97ad43940"/>
+</subject>
+</UML:UseCaseItem>
+<UML:Association id="6363c274-93c7-4c01-b09a-6da79a551dc8">
+<memberEnd>
+<reflist>
+<ref refid="d12dc084-c14d-48dd-8764-9e6050785c5e"/>
+<ref refid="6dc2c5ca-fb81-4e36-a5e2-cc61b10d1b05"/>
+</reflist>
+</memberEnd>
+<ownedEnd>
+<reflist>
+<ref refid="d12dc084-c14d-48dd-8764-9e6050785c5e"/>
+<ref refid="6dc2c5ca-fb81-4e36-a5e2-cc61b10d1b05"/>
+</reflist>
+</ownedEnd>
+<owningPackage>
+<ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
+</owningPackage>
+<package>
+<ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="fbfd0cb6-f299-4c0b-9326-3eface814f7f"/>
+</reflist>
+</presentation>
+</UML:Association>
+<UML:AssociationItem id="fbfd0cb6-f299-4c0b-9326-3eface814f7f">
+<diagram>
+<ref refid="dcab8e00-cdbe-4552-85b2-803c684b1122"/>
+</diagram>
+<head_subject>
+<ref refid="d12dc084-c14d-48dd-8764-9e6050785c5e"/>
+</head_subject>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+</subject>
+<tail_subject>
+<ref refid="6dc2c5ca-fb81-4e36-a5e2-cc61b10d1b05"/>
+</tail_subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)</val>
+</matrix>
+<points>
+<val>[(1133.0, 435.0), (1007.0, 387.5)]</val>
+</points>
+<head-connection>
+<ref refid="0f51e710-2d1a-4e92-a596-df79de140351"/>
+</head-connection>
+<tail-connection>
+<ref refid="c95e40ef-9c80-410c-a9d9-068b3755867e"/>
+</tail-connection>
+</UML:AssociationItem>
+<UML:Property id="d12dc084-c14d-48dd-8764-9e6050785c5e">
+<association>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+</association>
+<owningAssociation>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+</owningAssociation>
+<type>
+<ref refid="7402f416-590f-40db-b4f6-68ade85bff93"/>
+</type>
+</UML:Property>
+<UML:Property id="6dc2c5ca-fb81-4e36-a5e2-cc61b10d1b05">
+<association>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+</association>
+<owningAssociation>
+<ref refid="6363c274-93c7-4c01-b09a-6da79a551dc8"/>
+</owningAssociation>
+<type>
+<ref refid="38c286b8-7771-49c9-b500-e8e97ad43940"/>
+</type>
+</UML:Property>
+<UML:UseCase id="f2e99d5d-20d4-4581-a653-747361b0c1f9">
+<name>
+<val>Request local reinstallation</val>
+</name>
+<owningPackage>
+<ref refid="49c19700-b850-40f2-bc7c-6c30d4cbd3da"/>
+</owningPackage>
+<package>
+<ref refid="49c19700-b850-40f2-bc7c-6c30d4cbd3da"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="4093aefe-f8d1-4f8e-ab28-4d569cecec51"/>
+</reflist>
+</presentation>
+</UML:UseCase>
+<UML:UseCaseItem id="4093aefe-f8d1-4f8e-ab28-4d569cecec51">
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 406.1221840614297, 450.12218406143)</val>
+</matrix>
+<top-left>
+<val>(0.0, 0.0)</val>
+</top-left>
+<width>
+<val>340.0</val>
+</width>
+<height>
+<val>65.0</val>
+</height>
+<diagram>
+<ref refid="dcab8e00-cdbe-4552-85b2-803c684b1122"/>
+</diagram>
+<parent>
+<ref refid="88feb0d4-40a8-42e6-b949-b58a106304cd"/>
+</parent>
+<subject>
+<ref refid="f2e99d5d-20d4-4581-a653-747361b0c1f9"/>
+</subject>
+</UML:UseCaseItem>
+<UML:Association id="586b1711-ca8d-424f-950d-564680f80403">
+<memberEnd>
+<reflist>
+<ref refid="1f1eb0fd-d942-4529-9f0a-760a7030af77"/>
+<ref refid="5fcc1541-1a95-4f31-8b24-1979b4b14fe5"/>
+</reflist>
+</memberEnd>
+<ownedEnd>
+<reflist>
+<ref refid="1f1eb0fd-d942-4529-9f0a-760a7030af77"/>
+<ref refid="5fcc1541-1a95-4f31-8b24-1979b4b14fe5"/>
+</reflist>
+</ownedEnd>
+<owningPackage>
+<ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
+</owningPackage>
+<package>
+<ref refid="6a664aca-d8f4-11f1-a06b-c5f06df98541"/>
+</package>
+<presentation>
+<reflist>
+<ref refid="b83072c2-34b4-4b99-bcce-fe53e5aff75b"/>
+</reflist>
+</presentation>
+</UML:Association>
+<UML:AssociationItem id="b83072c2-34b4-4b99-bcce-fe53e5aff75b">
+<diagram>
+<ref refid="dcab8e00-cdbe-4552-85b2-803c684b1122"/>
+</diagram>
+<head_subject>
+<ref refid="1f1eb0fd-d942-4529-9f0a-760a7030af77"/>
+</head_subject>
+<horizontal>
+<val>False</val>
+</horizontal>
+<orthogonal>
+<val>False</val>
+</orthogonal>
+<subject>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
+</subject>
+<tail_subject>
+<ref refid="5fcc1541-1a95-4f31-8b24-1979b4b14fe5"/>
+</tail_subject>
+<matrix>
+<val>(1.0, 0.0, 0.0, 1.0, 0.0, 0.0)</val>
+</matrix>
+<points>
+<val>[(1133.0, 435.0), (1007.0, 483.5)]</val>
+</points>
+<head-connection>
+<ref refid="0f51e710-2d1a-4e92-a596-df79de140351"/>
+</head-connection>
+<tail-connection>
+<ref refid="4093aefe-f8d1-4f8e-ab28-4d569cecec51"/>
+</tail-connection>
+</UML:AssociationItem>
+<UML:Property id="1f1eb0fd-d942-4529-9f0a-760a7030af77">
+<association>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
+</association>
+<owningAssociation>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
+</owningAssociation>
+<type>
+<ref refid="7402f416-590f-40db-b4f6-68ade85bff93"/>
+</type>
+</UML:Property>
+<UML:Property id="5fcc1541-1a95-4f31-8b24-1979b4b14fe5">
+<association>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
+</association>
+<owningAssociation>
+<ref refid="586b1711-ca8d-424f-950d-564680f80403"/>
+</owningAssociation>
+<type>
+<ref refid="f2e99d5d-20d4-4581-a653-747361b0c1f9"/>
+</type>
+</UML:Property>
+<SysML:Satisfy id="d2e5d790-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd77e4-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5dc2c-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd78b6-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5e03c-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd799c-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5e460-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd7aa0-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5e956-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd7b86-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5ed84-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd7d8e-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5f180-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd7e88-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5f77a-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd7f82-f5b4-11f1-8d0f-2d4f6755e6c1"/>
+</sourceContext>
+<targetContext>
+<ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>
+</targetContext>
+</SysML:Satisfy>
+<SysML:Satisfy id="d2e5fb94-f5b4-11f1-9fff-59f1d1ded470">
+<sourceContext>
+<ref refid="c3dd8054-f5b4-11f1-8d0f-2d4f6755e6c1"/>
 </sourceContext>
 <targetContext>
 <ref refid="f9b71091-0b8c-49cb-b371-8e14990a33f9"/>

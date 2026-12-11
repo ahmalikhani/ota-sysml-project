@@ -389,6 +389,132 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OTA-STK-005
 
+[REQUIREMENT]
+UID: OTA-SYS-033
+TITLE: Display the duration estimate
+STATEMENT: >>>
+When a pending update is presented for approval, UpdateController shall include the estimated installation duration in minutes in updateStatus sent to Driver / HMI.
+<<<
+RATIONALE: >>>
+Minutes let the driver compare the estimate with the planned stop.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-011
+
+[REQUIREMENT]
+UID: OTA-SYS-034
+TITLE: List affected functions
+STATEMENT: >>>
+When preparing the approval screen, UpdateController shall include in updateStatus the list of temporarily unavailable functions from the update notice, or an explicit indication of none if the list is empty.
+<<<
+RATIONALE: >>>
+An empty list must be distinguishable from missing information.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-012
+
+[REQUIREMENT]
+UID: OTA-SYS-035
+TITLE: Keep a deferred update pending
+STATEMENT: >>>
+If the driver postpones a non-critical update, then UpdateController shall withhold programmingData until safeToInstall and fresh userConsent are both true for the verified package.
+<<<
+RATIONALE: >>>
+Parking alone must not be interpreted as driver approval.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-013
+
+[REQUIREMENT]
+UID: OTA-SYS-036
+TITLE: Enforce the selected start time
+STATEMENT: >>>
+If the driver selects a future installation time for a non-critical update, then UpdateController shall withhold programmingData for that update before the selected time.
+<<<
+RATIONALE: >>>
+Reaching the selected time does not replace the verification, safety and consent checks.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-014
+
+[REQUIREMENT]
+UID: OTA-SYS-037
+TITLE: Return ECU version records
+STATEMENT: >>>
+When an authorised workshop tool requests version history for an ECU, UpdateController shall return the active version and the recorded version changes for that ECU in chronological order.
+<<<
+RATIONALE: >>>
+The active version can differ from the most recently attempted version after recovery.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-015
+
+[REQUIREMENT]
+UID: OTA-SYS-038
+TITLE: Return OTA fault codes
+STATEMENT: >>>
+When an authorised workshop tool queries OTA faults for an ECU, UpdateController shall return the OTA fault codes recorded for that ECU or an empty list if no codes are recorded.
+<<<
+RATIONALE: >>>
+An empty result distinguishes no recorded faults from a failed query.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-016
+
+[REQUIREMENT]
+UID: OTA-SYS-039
+TITLE: Return the selected installation log
+STATEMENT: >>>
+When an authorised workshop tool requests an installation log by attempt identifier, UpdateController shall return the timestamp, ECU identifier, stage and outcome of each recorded event for that attempt.
+<<<
+RATIONALE: >>>
+Filtering by attempt prevents confusion between the initial installation and later retries.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-017
+
+[REQUIREMENT]
+UID: OTA-SYS-040
+TITLE: Accept a controlled workshop recovery request
+STATEMENT: >>>
+When an authenticated technician with recovery permission requests local reinstallation for a failed attempt, UpdateController shall forward recoveryRequest to RecoveryManager only for the affected ECU with a compatible verified package, valid safeToInstall and current driver consent.
+<<<
+RATIONALE: >>>
+Workshop recovery uses the same installation safeguards as the remote path.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-018
+
+[REQUIREMENT]
+UID: OTA-SYS-041
+TITLE: Reject ineligible local reinstallation
+STATEMENT: >>>
+If a local reinstallation request lacks technician authorisation, a matching failed attempt and ECU, a verified compatible package, safety approval or current driver consent, then UpdateController shall reject the request.
+<<<
+RATIONALE: >>>
+Negative tests omit each prerequisite in turn to verify that workshop access cannot bypass installation controls.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-STK-018
+
 [[/SECTION]]
 
 [[SECTION]]

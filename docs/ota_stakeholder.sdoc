@@ -49,6 +49,50 @@ way to handle recovery when SW update fails.
 <<<
 VERIFICATION: Demonstration
 
+[REQUIREMENT]
+UID: OTA-STK-011
+TITLE: Estimated installation time
+STATEMENT: >>>
+When an update is pending, the OTA system shall display the estimated installation duration to the driver before requesting consent.
+<<<
+RATIONALE: >>>
+The driver needs to know whether installation fits the available parking time.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-012
+TITLE: Temporary loss of functions
+STATEMENT: >>>
+When an update is pending, the OTA system shall show the driver which vehicle functions will be unavailable during installation.
+<<<
+RATIONALE: >>>
+A driver may need a specific function even when the vehicle is parked.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-013
+TITLE: Postpone a non-critical update
+STATEMENT: >>>
+When a non-critical update is pending, the OTA system shall allow the driver to defer installation until the vehicle is safely parked.
+<<<
+RATIONALE: >>>
+Deferral lets the driver finish a trip without granting installation consent.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-014
+TITLE: Schedule a future installation
+STATEMENT: >>>
+When a non-critical update is ready, the OTA system shall allow the driver to select a future installation time on the vehicle display.
+<<<
+RATIONALE: >>>
+Covers Schedule update. The driver needs to plan around vehicle downtime.
+<<<
+VERIFICATION: Demonstration
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -108,5 +152,54 @@ RATIONALE: >>>
 failureEvent and RecoveryManager.
 <<<
 VERIFICATION: Analysis
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Service Technician
+
+[REQUIREMENT]
+UID: OTA-STK-015
+TITLE: Read ECU version history
+STATEMENT: >>>
+When an authorised service technician queries an ECU, the OTA system shall provide its installed software version and recorded version history through a workshop diagnostic tool.
+<<<
+RATIONALE: >>>
+Version history helps identify the change associated with a fault.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-016
+TITLE: Read OTA fault codes
+STATEMENT: >>>
+When an authorised service technician requests OTA fault codes for an ECU, the OTA system shall make the recorded codes available through a workshop diagnostic tool.
+<<<
+RATIONALE: >>>
+The technician needs to distinguish update faults from unrelated vehicle faults.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-017
+TITLE: Read installation logs
+STATEMENT: >>>
+When an authorised service technician selects an update attempt, the OTA system shall provide its installation log through a workshop diagnostic tool.
+<<<
+RATIONALE: >>>
+The technician needs the sequence of events to locate the failed stage.
+<<<
+VERIFICATION: Demonstration
+
+[REQUIREMENT]
+UID: OTA-STK-018
+TITLE: Request local recovery after OTA failure
+STATEMENT: >>>
+If an OTA installation fails, then the OTA system shall allow an authorised service technician to request local reinstallation of approved software on the affected ECU.
+<<<
+RATIONALE: >>>
+A workshop needs a recovery path when remote installation fails. The request does not override package verification, safety or consent.
+<<<
+VERIFICATION: Test
 
 [[/SECTION]]

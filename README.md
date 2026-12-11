@@ -5,8 +5,8 @@ SysML model and requirements for the Automotive Systems Engineering Processes co
 ## Project files
 
 - `model/ota.gaphor`: Gaphor model with Use Case, BDD, IBD and Vertical Slice diagrams.
-- `docs/ota_stakeholder.sdoc`: 9 stakeholder requirements.
-- `docs/ota_system.sdoc`: 32 system requirements.
+- `docs/ota_stakeholder.sdoc`: 17 stakeholder requirements (8 driver, 5 OEM, 4 service technician).
+- `docs/ota_system.sdoc`: 41 system requirements.
 - `docs/ota_component.sdoc`: 18 software component requirements.
 - `docs/ota_unit.sdoc`: 6 unit requirements.
 - `docs/course.sgra`: course requirements grammar.
@@ -49,12 +49,23 @@ This command checks without modifying the model. Save and close Gaphor before ap
 | OTA-STK-003 | OTA-SYS-021 | OTA-SW-013 | OTA-UNIT-001 to OTA-UNIT-004 | UpdateController |
 | OTA-STK-006 | OTA-SYS-023 | OTA-SW-014 | OTA-UNIT-005 to OTA-UNIT-006 | UpdateController |
 
-The model contains 65 requirements, 56 deriveReqt relationships and four satisfy relationships. These links document model traceability; they are not evidence of executed verification tests.
+### Driver and workshop coverage
+
+| Use case | Stakeholder | System | Responsible block |
+|---|---|---|---|
+| View update status | OTA-STK-011, 012 | OTA-SYS-033, 034 | UpdateController |
+| Schedule update | OTA-STK-013, 014 | OTA-SYS-035, 036 | UpdateController |
+| Read OTA diagnostics | OTA-STK-015 to 017 | OTA-SYS-037 to 039 | UpdateController |
+| Request local reinstallation | OTA-STK-018 | OTA-SYS-040, 041 | UpdateController |
+
+The nine new satisfy links are stored in the model. The Vertical Slice diagram still shows the original four links. Workshop interfaces in the IBD remain to be defined.
+
+The model contains 82 requirements, 65 deriveReqt relationships and 13 satisfy relationships. These links document model traceability; they are not evidence of executed verification tests.
 
 ## Validation and status
 
 - StrictDoc HTML export completed with exit code 0.
 - Sync check: no additions, text changes, name changes or new deriveReqt links; zero warnings.
-- All four diagrams opened in Gaphor.
+- All four diagrams opened successfully in Gaphor. The revised Use Case diagram was visually checked, including the Service Technician and both new use cases.
 
 This is a work-in-progress submission. Remaining review items include stakeholder coverage, timing budgets, physical component allocation, interface-flow semantics and Group 3 cross-review findings.
