@@ -5,27 +5,31 @@ TITLE: OTA Component Requirements
 IMPORT_FROM_FILE: course.sgra
 
 [[SECTION]]
-TITLE: Communication software component
+TITLE: OTA Client
 
 [REQUIREMENT]
 UID: OTA-SW-001
 TITLE: Receive cloud package data
 STATEMENT: >>>
-When a cloud package message is received, the Communication component shall pass the complete package payload to the package reception component
+When the OTA Client receives a complete updatePackage, it shall pass its payload unchanged to local package storage.
 <<<
 RATIONALE: >>>
-Implements the Communication block's updatePackage reception and downloadedPackage output.
+The client preserves the payload for verification.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-001
+- TYPE: Parent
+  VALUE: OTA-SYS-002
+- TYPE: Parent
+  VALUE: OTA-SYS-005
 
 [REQUIREMENT]
 UID: OTA-SW-002
 TITLE: Transmit update result
 STATEMENT: >>>
-When an SW update process finishes, the Communication software component shall send the update result and software version information back to the OEM Cloud Server.
+When an SW update process finishes, the OTA Client communication service shall send the update result and software version information back to the OEM Cloud Server.
 <<<
 RATIONALE: >>>
 Implements the result/version return interface.
@@ -39,7 +43,7 @@ RELATIONS:
 UID: OTA-SW-003
 TITLE: Detect transfer error
 STATEMENT: >>>
-If a package transfer reports an error, then the Communication software component shall notify the UpdateController interface.
+If a package transfer reports an error, then the OTA Client communication service shall notify the UpdateController interface.
 <<<
 RATIONALE: >>>
 communication failure response.
@@ -49,16 +53,11 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-004
 
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: PackageStorage software component
-
 [REQUIREMENT]
 UID: OTA-SW-004
 TITLE: Store package payload
 STATEMENT: >>>
-When a complete package payload is received, the PackageStorage software component shall store it in the package storage area.
+When a complete package payload is received, the OTA Client storage service shall store it in the package storage area.
 <<<
 RATIONALE: Realizes package storage for later verification.
 VERIFICATION: Test
@@ -70,10 +69,10 @@ RELATIONS:
 UID: OTA-SW-005
 TITLE: Stored package Availability
 STATEMENT: >>>
-When storage succeeds, the PackageStorage software component shall shall make package available to SecurityVerifier for security checking.
+When storage succeeds, the OTA Client shall make the stored package available to SecurityVerifier.
 <<<
 RATIONALE: >>>
-Realizes the storedPackage flow.
+Only complete writes can be verified.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -84,7 +83,7 @@ RELATIONS:
 UID: OTA-SW-006
 TITLE: Check storage capacity
 STATEMENT: >>>
-Before storing a package, the PackageStorage software component shall compare the package size with available storage capacity.
+Before storing a package, the OTA Client storage service shall compare the package size with available storage capacity.
 <<<
 RATIONALE: >>>
 Checks the PackageStorage capacity in MB.
@@ -94,30 +93,27 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-008
 
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: SecurityVerifier software component
-
 [REQUIREMENT]
 UID: OTA-SW-007
 TITLE: Check package authenticity
 STATEMENT: >>>
-When a stored package is submitted, the SecurityVerifier software component shall execute the configured package authenticity and integrity checks.
+When verification starts, the OTA Client shall check the payload against the signed digest and obtain the HSM signature verdict within 5 s, treating a timeout as failure.
 <<<
 RATIONALE: >>>
-Implements package verification
+Proposed course baseline, pending team agreement. For a proposed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-011
+- TYPE: Parent
+  VALUE: OTA-SYS-014
 
 [REQUIREMENT]
 UID: OTA-SW-008
 TITLE: Release verified package
 STATEMENT: >>>
-When all configured verification checks succeed, the SecurityVerifier software component shall publish verifiedPackage to UpdateController.
+When all configured verification checks succeed, the OTA Client verification service shall publish verifiedPackage to UpdateController.
 <<<
 RATIONALE: Realizes the verifiedPackage flow.
 VERIFICATION: Test
@@ -129,7 +125,7 @@ RELATIONS:
 UID: OTA-SW-009
 TITLE: Reject failed verification
 STATEMENT: >>>
-If any configured verification check fails, then the SecurityVerifier software component shall block release of the package and report the failure.
+If any configured verification check fails, then the OTA Client verification service shall block release of the package and report the failure.
 <<<
 RATIONALE: Prevents unverified package installation.
 VERIFICATION: Test
@@ -137,63 +133,63 @@ RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-013
 
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: SafetyMonitor software component
-
 [REQUIREMENT]
 UID: OTA-SW-010
 TITLE: Read vehicle state input
 STATEMENT: >>>
-While an update is being prepared, the SafetyMonitor software component shall acquire the vehicleState input from the Vehicle System
+At each 50 ms sampling deadline during update preparation, the OTA Client shall classify vehicleState as valid or invalid within 20 ms, treating absent, incomplete or invalid samples as invalid.
 <<<
 RATIONALE: >>>
-Implements vehicleState monitoring.
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The proposed 50 ms cadence permits two polling opportunities per response interval.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-016
+- TYPE: Parent
+  VALUE: OTA-SYS-020
 
 [REQUIREMENT]
 UID: OTA-SW-011
-TITLE: Evaluate battery threshold
+TITLE: Evaluate installation guards
 STATEMENT: >>>
-When evaluating installation readiness, the SafetyMonitor software component shall compare the reported battery SOC with minBatterySOC.
+Within 20 ms of classification, the OTA Client shall set the safety decision to false unless the sample is valid, speed = 0 km/h, ignition is OFF, gear is Park and SOC > 30%.
 <<<
 RATIONALE: >>>
-Determine whether the vehicle has sufficient battery charge to safely proceed with the OTA update.
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
   VALUE: OTA-SYS-019
+- TYPE: Parent
+  VALUE: OTA-SYS-020
 
 [REQUIREMENT]
 UID: OTA-SW-012
 TITLE: Publish safety decision
 STATEMENT: >>>
-When all configured safety conditions are satisfied, the SafetyMonitor software component shall publish safeToInstall to UpdateController.
+Within 40 ms of evaluating the guards, the OTA Client shall deliver safeToInstall to UpdateController, true exactly when all guards pass and false otherwise, replacing any earlier decision.
 <<<
 RATIONALE: >>>
-Determine whether the vehicle conditions are suitable for proceeding with the OTA update installation.
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Publication includes local delivery so that a false decision clears stale permission.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-017
-
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: UpdateController software component
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-020
 
 [REQUIREMENT]
 UID: OTA-SW-013
 TITLE: Check installation prerequisites
 STATEMENT: >>>
-Before sending programmingData, the UpdateController software component shall check that verifiedPackage, safeToInstall and userConsent are available and valid.
+Before sending programmingData, the OTA Client UpdateController shall check that verifiedPackage, safeToInstall and userConsent are available and valid.
 <<<
 RATIONALE: Coordinates the three required inputs shown in the IBD.
 VERIFICATION: Test
@@ -205,7 +201,7 @@ RELATIONS:
 UID: OTA-SW-014
 TITLE: Transfer programming data
 STATEMENT: >>>
-When installation prerequisites are satisfied, the UpdateController software component shall transfer programmingData to the Target ECU interface.
+When installation prerequisites are satisfied, the OTA Client UpdateController shall transfer programmingData to the Target ECU interface.
 <<<
 RATIONALE: Implements the programmingData flow.
 VERIFICATION: Test
@@ -217,26 +213,21 @@ RELATIONS:
 UID: OTA-SW-015
 TITLE: Publish update status
 STATEMENT: >>>
-When the update state changes, the UpdateController software component shall publish the corresponding update Status to Driver.
+When update state changes, the OTA Client shall publish updateStatus to Driver / HMI, including success or failure at completion.
 <<<
 RATIONALE: >>>
-Implements the update Status.
+The driver must be able to distinguish success from a failed attempt.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-024
 
-[[/SECTION]]
-
-[[SECTION]]
-TITLE: RecoveryManager software component
-
 [REQUIREMENT]
 UID: OTA-SW-016
 TITLE: Start recovery handling
 STATEMENT: >>>
-When failureEvent is received, the RecoveryManager software component shall start the configured recovery procedure.
+When failureEvent is received, the OTA Client recovery service shall start the configured recovery procedure.
 <<<
 RATIONALE: Implements failureEvent handling.
 VERIFICATION: Test
@@ -248,7 +239,7 @@ RELATIONS:
 UID: OTA-SW-017
 TITLE: Process recovery request
 STATEMENT: >>>
-When a recovery request is received from UpdateController, the RecoveryManager software component shall execute the configured recovery procedure.
+When a recovery request is received from UpdateController, the OTA Client recovery service shall execute the configured recovery procedure.
 <<<
 RATIONALE: >>>
 Supports recovery handling;
@@ -262,12 +253,116 @@ RELATIONS:
 UID: OTA-SW-018
 TITLE: Report recovery failure
 STATEMENT: >>>
-If the recovery procedure fails, then the RecoveryManager software component shall return a recovery failure indication to UpdateController.
+If recovery fails or has not succeeded by 120 s after it starts, then the OTA Client shall report recovery failure to UpdateController no later than that deadline.
 <<<
-RATIONALE: Implements recovery failure reporting.
+RATIONALE: >>>
+Proposed course baseline, pending team agreement. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
+<<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-SYS-031
+- TYPE: Parent
+  VALUE: OTA-SYS-032
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Cloud Backend
+
+[REQUIREMENT]
+UID: OTA-SW-019
+TITLE: Deliver released package
+STATEMENT: >>>
+When a targeted vehicle requests its assigned release, the Cloud Backend shall send the selected package and signed manifest to that vehicle.
+<<<
+RATIONALE: >>>
+The vehicle needs both the image and the OEM authentication data.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-001
+- TYPE: Parent
+  VALUE: OTA-SYS-011
+
+[REQUIREMENT]
+UID: OTA-SW-020
+TITLE: Record campaign outcome
+STATEMENT: >>>
+When a vehicle reports an update result, the Cloud Backend shall record the outcome against the vehicle and attempt identifiers.
+<<<
+RATIONALE: >>>
+Per-attempt records distinguish retries from first attempts.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-003
+
+[REQUIREMENT]
+UID: OTA-SW-021
+TITLE: Record active ECU version
+STATEMENT: >>>
+When a vehicle reports an installed version, the Cloud Backend shall store that version against the reporting vehicle and ECU, including after rollback.
+<<<
+RATIONALE: >>>
+A rollback may leave a different version from the campaign target.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-003
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Hardware Security Module (HSM)
+
+[REQUIREMENT]
+UID: OTA-SW-022
+TITLE: Select trusted verification key
+STATEMENT: >>>
+When the OTA Client submits a manifest key identifier, the HSM shall select only an enabled OEM verification key from its protected key store.
+<<<
+RATIONALE: >>>
+Package metadata cannot establish trust on its own.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-011
+
+[REQUIREMENT]
+UID: OTA-SW-023
+TITLE: Authenticate manifest
+STATEMENT: >>>
+When a trusted key is selected, the HSM shall verify the signature covering the manifest and payload digest with that key.
+<<<
+RATIONALE: >>>
+The OTA Client checks the actual payload against the authenticated digest.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-011
+- TYPE: Parent
+  VALUE: OTA-SYS-012
+
+[REQUIREMENT]
+UID: OTA-SW-024
+TITLE: Return failed authentication
+STATEMENT: >>>
+If the signing key is unknown or disabled or the signature is invalid, then the HSM shall return a negative verdict for the submitted request to the OTA Client.
+<<<
+RATIONALE: >>>
+Failure must prevent release of verifiedPackage.
+<<<
+VERIFICATION: Test
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-013
+- TYPE: Parent
+  VALUE: OTA-SYS-015
 
 [[/SECTION]]

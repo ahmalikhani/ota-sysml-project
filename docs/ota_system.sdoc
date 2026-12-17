@@ -37,15 +37,17 @@ RELATIONS:
 UID: OTA-SYS-003
 TITLE: Return update result and version
 STATEMENT: >>>
-When an update result and version are available, the Communication block shall transmit updateResult and result/version information to the OEM Cloud Server.
+When an update attempt ends, Communication shall transmit the outcome and the currently installed ECU software version to the OEM Cloud Server.
 <<<
 RATIONALE: >>>
-Enables the Communication block to send the OTA update outcome and software version information to the OEM Cloud Server, allowing the server to monitor the update status of the vehicle.
+A failed attempt can leave the prior version active. Reporting both fields distinguishes that case from a successful change.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-STK-007
+- TYPE: Parent
+  VALUE: OTA-STK-008
 
 [REQUIREMENT]
 UID: OTA-SYS-004
@@ -191,10 +193,10 @@ RELATIONS:
 UID: OTA-SYS-014
 TITLE: Complete verification within defined limit
 STATEMENT: >>>
-When SecurityVerifier starts package verification, it shall complete the verification within the configured verifyTime limit.
+When verification starts, SecurityVerifier shall report a verification verdict to UpdateController within verifyTime = 5 s, treating a missing verdict at the deadline as failure.
 <<<
 RATIONALE: >>>
-maximum time allowed for SecurityVerifier to complete package verification
+Proposed course baseline, pending team agreement. For a proposed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -224,67 +226,71 @@ TITLE: SafetyMonitor
 UID: OTA-SYS-016
 TITLE: Monitor vehicle state
 STATEMENT: >>>
-While an OTA update is being prepared, SafetyMonitor shall monitor vehicleState received from the Vehicle State System.
+While an installation is pending, SafetyMonitor shall monitor vehicleState for speed, ignition, gear, battery SOC and input validity.
 <<<
 RATIONALE: >>>
-Checks whether the vehicle is in a suitable state for the OTA update process
+Each field is needed to decide whether installation can proceed.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
-  VALUE: OTA-STK-003
+  VALUE: OTA-STK-019
 
 [REQUIREMENT]
 UID: OTA-SYS-017
 TITLE: Provide safe-to-install indication
 STATEMENT: >>>
-When vehicle state satisfies the defined installation safety conditions, SafetyMonitor shall provide safeToInstall to UpdateController.
+When a valid vehicleState reports speed = 0 km/h, ignition OFF, gear Park and battery SOC > 30%, SafetyMonitor shall provide safeToInstall = true to UpdateController within 100 ms of receipt.
 <<<
 RATIONALE: >>>
-Checks for installation safety conditions.
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The four criteria implement OTA-STK-019.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
-  VALUE: OTA-STK-003
+  VALUE: OTA-STK-019
 
 [REQUIREMENT]
 UID: OTA-SYS-018
 TITLE: Withhold approval in unsafe state
 STATEMENT: >>>
-If vehicle state does not satisfy the installation safety conditions, then SafetyMonitor shall withhold safeToInstall.
+If a valid vehicleState reports nonzero speed, ignition other than OFF, gear other than Park or battery SOC <= 30%, then SafetyMonitor shall provide safeToInstall = false to UpdateController within 100 ms of receipt.
 <<<
-RATIONALE: Installation must not be approved under unsuitable vehicle conditions.
+RATIONALE: >>>
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Any failed guard revokes prior approval. The SOC boundary follows OTA-SYS-019.
+<<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
-  VALUE: OTA-STK-003
+  VALUE: OTA-STK-019
 
 [REQUIREMENT]
 UID: OTA-SYS-019
-TITLE: Check minimum battery state of charge
+TITLE: Block installation at or below the SOC threshold
 STATEMENT: >>>
-When assessing installation safety, SafetyMonitor shall compare the available battery state of charge with the configured minBatterySOC threshold.
+If battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall revoke installation approval and keep safeToInstall false until a new valid sample passes every condition in OTA-SYS-017.
 <<<
 RATIONALE: >>>
-compare the available battery state of charge with threshold
+Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
-  VALUE: OTA-STK-003
+  VALUE: OTA-STK-019
 
 [REQUIREMENT]
 UID: OTA-SYS-020
 TITLE: Report unavailable vehicle state
 STATEMENT: >>>
-If vehicleState is unavailable or invalid, then SafetyMonitor shall not provide safeToInstall.
+If vehicleState is missing at an expected sample deadline or any required field is absent or invalid, then SafetyMonitor shall send safeToInstall = false within 100 ms of that deadline or invalid sample receipt.
 <<<
-RATIONALE: An unknown vehicle state cannot establish that installation is safe.
+RATIONALE: >>>
+Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. A prior true value cannot stand in for a missing sample.
+<<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
-  VALUE: OTA-STK-003
+  VALUE: OTA-STK-019
 
 [[/SECTION]]
 
@@ -337,15 +343,17 @@ RELATIONS:
 UID: OTA-SYS-024
 TITLE: Report update status
 STATEMENT: >>>
-When the OTA update status changes, UpdateController shall provide updateStatus to Driver.
+When the update state changes, UpdateController shall send updateStatus to Driver / HMI, including an explicit success or failure indication at completion.
 <<<
 RATIONALE: >>>
-Update Status information shared to Driver
+Progress and final outcome must both be visible to the driver.
 <<<
 VERIFICATION: Test
 RELATIONS:
 - TYPE: Parent
   VALUE: OTA-STK-002
+- TYPE: Parent
+  VALUE: OTA-STK-004
 
 [REQUIREMENT]
 UID: OTA-SYS-025
@@ -580,10 +588,10 @@ RELATIONS:
 UID: OTA-SYS-032
 TITLE: Respect recovery timeout
 STATEMENT: >>>
-While recovery is in progress, RecoveryManager shall complete the recovery operation within the configured recoveryTimeout limit.
+When recovery starts, RecoveryManager shall report success or failure to UpdateController within recoveryTimeout = 120 s, reporting failure if recovery is incomplete at the deadline.
 <<<
 RATIONALE: >>>
-Defines the maximum time allowed for RecoveryManager to complete the recovery operation
+Proposed course baseline, pending team agreement. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
 <<<
 VERIFICATION: Test
 RELATIONS:
