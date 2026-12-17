@@ -2,6 +2,14 @@
 
 SysML model and requirements for the Automotive Systems Engineering Processes course.
 
+## Online documentation
+
+[StrictDoc index](https://ahmalikhani.github.io/ota-sysml-project/) |
+[SafetyMonitor test cases](https://ahmalikhani.github.io/ota-sysml-project/docs/ota_tests.html) |
+[System traceability](https://ahmalikhani.github.io/ota-sysml-project/docs/ota_system-TRACE.html)
+
+GitHub Actions rebuilds the site from `docs/` on each push to `main`.
+
 ## Project files
 
 - `model/ota.gaphor`: Gaphor model with Use Case, BDD, IBD and Vertical Slice diagrams.

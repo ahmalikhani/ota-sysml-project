@@ -1,0 +1,51 @@
+name: Publish StrictDoc to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: strictdoc-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install StrictDoc
+        run: python -m pip install strictdoc==0.31.0
+      - name: Export and check documentation
+        run: |
+          strictdoc export docs --formats=html --output-dir output
+          test -s output/html/index.html
+          test -s output/html/docs/ota_tests.html
+          test -s output/html/docs/ota_system-TRACE.html
+          test -d output/html/_static
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: output/html
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
