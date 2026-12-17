@@ -17,6 +17,7 @@ GitHub Actions rebuilds the site from `docs/` on each push to `main`.
 - `docs/ota_system.sdoc`: 41 system requirements.
 - `docs/ota_component.sdoc`: 24 component requirements.
 - `docs/ota_unit.sdoc`: 10 unit requirements.
+- `docs/ota_tests.sdoc`: 43 SafetyMonitor system test case specifications.
 - `docs/course.sgra`: course requirements grammar.
 - `docs/strictdoc_config.py`: StrictDoc project configuration.
 - `tools/sdoc2gaphor.py`: one-way StrictDoc-to-Gaphor requirements sync.
@@ -51,6 +52,18 @@ Generated HTML is available in `output/html`.
 This command checks without modifying the model. Save and close Gaphor before applying synchronization changes.
 
 ## Practical 5 - SafetyMonitor test design
+
+A total of 43 system test cases have been specified for the SafetyMonitor vertical slice.
+
+| Test design technique | Test cases |
+|---|---:|
+| Equivalence Class Testing | 20 |
+| Boundary Value Analysis | 12 |
+| Pairwise Testing | 9 |
+| Decision Transitions | 2 |
+| **Total** | **43** |
+
+All test cases include requirement traceability, preconditions, input conditions and expected results. These are test specifications; execution results are not yet available.
 
 [StrictDoc test specification](docs/ota_tests.sdoc) covers OTA-SYS-017 through OTA-SYS-020 under OTA-STK-019. OTA-STK-003 in the earlier handout refers to the previous model; in this revision it covers consent. OTA-TC- IDs refer to specifications, not executed tests. Open the system document in StrictDoc Traceability to review test links.
 
