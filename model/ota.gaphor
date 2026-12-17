@@ -4948,7 +4948,7 @@ requirement[name="Validate vehicle state"] {
 </reflist>
 </targetDirectedRelationshipPropertyPath_>
 <text>
-<val>If battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall revoke installation approval and keep safeToInstall false until a new valid sample passes every condition in OTA-SYS-017.</val>
+<val>If valid battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall deliver safeToInstall = false to UpdateController within 100 ms of receipt and keep approval false until a new valid sample passes all OTA-SYS-017 guards.</val>
 </text>
 </SysML:Requirement>
 <SysML:Requirement id="9212eb78-f4e0-11f1-b7a6-141333e6843c">
@@ -4975,7 +4975,7 @@ requirement[name="Validate vehicle state"] {
 </reflist>
 </targetDirectedRelationshipPropertyPath_>
 <text>
-<val>If vehicleState is missing at an expected sample deadline or any required field is absent or invalid, then SafetyMonitor shall send safeToInstall = false within 100 ms of that deadline or invalid sample receipt.</val>
+<val>If vehicleState is missing at a 50 ms sample deadline or invalid, then SafetyMonitor shall deliver safeToInstall = false to UpdateController within 100 ms of the missed deadline or invalid sample receipt.</val>
 </text>
 </SysML:Requirement>
 <SysML:Requirement id="9212eb79-f4e0-11f1-a553-141333e6843c">

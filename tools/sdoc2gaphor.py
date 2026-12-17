@@ -43,7 +43,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from xml.sax.saxutils import escape, quoteattr
 
-VERSION = "1.0"
+VERSION = "1.0+ota.prac5"
 LOG_NAME = "sdoc2gaphor.log"
 BACKUP_DIR = "sdoc2gaphor_backups"
 BACKUPS_KEPT = 10
@@ -123,7 +123,8 @@ def read_strictdoc(docs_dir: str) -> list[SdocRequirement]:
     def walk(nodes, doc_title):
         for node in nodes or []:
             ntype = node.get("_NODE_TYPE", "")
-            if ntype not in ("SECTION", "TEXT", "DOCUMENT") and node.get("UID"):
+            # Prac5: only sync requirements; tests remain in StrictDoc.
+            if ntype == "REQUIREMENT" and node.get("UID"):
                 parents = [r["VALUE"] for r in node.get("RELATIONS", [])
                            if r.get("TYPE") == "Parent" and r.get("VALUE")]
                 reqs.append(SdocRequirement(

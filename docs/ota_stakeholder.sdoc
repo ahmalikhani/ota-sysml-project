@@ -100,7 +100,7 @@ STATEMENT: >>>
 The driver shall be protected from OTA installation unless the vehicle is stationary (0 km/h), ignition is OFF, transmission is in Park and battery SOC is above 30%.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin. Park and zero speed are independent checks; ignition OFF excludes driving mode.
+Team-agreed course baseline; engineering assumptions, not measured limits. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin. Park and zero speed are independent checks; ignition OFF excludes driving mode.
 <<<
 VERIFICATION: Test
 

@@ -42,11 +42,17 @@ Generated HTML is available in `output/html`.
 
 This command checks without modifying the model. Save and close Gaphor before applying synchronization changes.
 
-## SafetyMonitor slice - proposed for team review
+## Practical 5 - SafetyMonitor test design
 
-**Decision required before writing tests.** These figures are engineering assumptions for a classroom exercise, not measurements or production limits. Confirm the vehicle signals, target hardware and budgets with the team. Record the decision here and update StrictDoc first if the numbers change.
+[StrictDoc test specification](docs/ota_tests.sdoc) covers OTA-SYS-017 through OTA-SYS-020 under OTA-STK-019. OTA-STK-003 in the earlier handout refers to the previous model; in this revision it covers consent. OTA-TC- IDs refer to specifications, not executed tests. Open the system document in StrictDoc Traceability to review test links.
 
-| Parameter | Proposal | Basis and open question |
+The local extension to course.sgra follows the Practical 5 handout. The repository sync tool filters for REQUIREMENT nodes only. Compare both with the official Moodle kit before submission.
+
+## SafetyMonitor slice - agreed course values
+
+**Team agreement recorded:** the numerical values below are the course test baseline. They are assumptions, not production measurements. Test input resolution and signal encodings are documented in the test specification.
+
+| Parameter | Agreed value | Basis and open question |
 |---|---|---|
 | minBatterySOC | SOC strictly above 30% | Assumed reserve 20% + 10 percentage points for installation and recovery. Confirm battery source and energy demand. Exactly 30% blocks approval. |
 | verifyTime | 5 s from verification start to verdict | Assume 100 MB at 25 MB/s plus 1 s for signature and reporting. Confirm maximum image size and throughput. |
@@ -114,6 +120,6 @@ The model contains 93 requirements, 89 deriveReqt relationships and 45 satisfy r
 
 - StrictDoc HTML export completed with exit code 0.
 - Sync check: no additions, text changes, name changes or new deriveReqt links; zero warnings.
-- The original four diagrams were opened in Gaphor before this revision. Visually review the new SafetyMonitor diagram after import.
+- The SafetyMonitor diagram was visually reviewed in Gaphor before the Practical 5 wording changes.
 
-Pending: team agreement on numerical assumptions before test design, formal interface-flow definitions and [Group 3 review responses](reviews/group-3.md).
+Pending: formal interface-flow definitions and [Group 3 review responses](reviews/group-3.md).

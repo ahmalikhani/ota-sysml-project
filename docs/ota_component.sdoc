@@ -100,7 +100,7 @@ STATEMENT: >>>
 When verification starts, the OTA Client shall check the payload against the signed digest and obtain the HSM signature verdict within 5 s, treating a timeout as failure.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. For a proposed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
+Team-agreed course baseline; engineering assumptions, not measured limits. For a assumed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -140,7 +140,7 @@ STATEMENT: >>>
 At each 50 ms sampling deadline during update preparation, the OTA Client shall classify vehicleState as valid or invalid within 20 ms, treating absent, incomplete or invalid samples as invalid.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The proposed 50 ms cadence permits two polling opportunities per response interval.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The agreed 50 ms cadence permits two polling opportunities per response interval.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -156,7 +156,7 @@ STATEMENT: >>>
 Within 20 ms of classification, the OTA Client shall set the safety decision to false unless the sample is valid, speed = 0 km/h, ignition is OFF, gear is Park and SOC > 30%.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Team-agreed course baseline; engineering assumptions, not measured limits. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -174,7 +174,7 @@ STATEMENT: >>>
 Within 40 ms of evaluating the guards, the OTA Client shall deliver safeToInstall to UpdateController, true exactly when all guards pass and false otherwise, replacing any earlier decision.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Publication includes local delivery so that a false decision clears stale permission.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Publication includes local delivery so that a false decision clears stale permission.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -256,7 +256,7 @@ STATEMENT: >>>
 If recovery fails or has not succeeded by 120 s after it starts, then the OTA Client shall report recovery failure to UpdateController no later than that deadline.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
+Team-agreed course baseline; engineering assumptions, not measured limits. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
 <<<
 VERIFICATION: Test
 RELATIONS:

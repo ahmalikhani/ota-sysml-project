@@ -1,0 +1,877 @@
+[DOCUMENT]
+TITLE: OTA SafetyMonitor - System test specification
+
+[GRAMMAR]
+IMPORT_FROM_FILE: course.sgra
+
+[TEXT]
+STATEMENT: >>>
+Scope and measurement
+---------------------
+
+OTA-STK-019 covers installation readiness. Its four system requirements are verified here at the SafetyMonitor to UpdateController interface. The original worksheet used OTA-STK-003; that ID now covers consent. A true safety signal alone does not authorise flashing.
+
+Use SiL for every case: a simulated vehicle-state source can inject faults, repeat exact boundaries and control the clock. Observe the delivered safeToInstall signal, not an internal variable. A later hardware test is needed to validate real scheduling and transport delays. No execution results are claimed.
+
+Each case starts independently with installation pending. Establish the stated prior decision using repeated samples before t = 0. Inject the specified sample at t = 0 and repeat every 50 ms through t = 200 ms unless otherwise stated. For dropout suppress every sample starting at the expected t = 0 deadline. A field marked missing is omitted, not encoded as zero. Observe a fresh decision for the stimulus, including when its value is unchanged. Correlate by sample time in the harness. A missing output is a failure.
+
+Measure latency from receipt (or the missed deadline) to controller receipt. Use a 1 ms clock. Exactly 100 ms passes; 101 ms fails. For each injected sample require the specified decision within 100 ms and no contradictory decision after the first response while the input persists. Observe through t = 300 ms unless specified otherwise.
+
+Inputs and equivalence classes
+-------------------------------
+
+The following resolutions are test fixture assumptions, not measured sensor specifications. Vary one field at a time in the class and boundary sections. All four guards apply to SYS-017 and SYS-018. SYS-019 uses SOC and all guards for re-entry. SYS-020 checks presence and validity before evaluating guards.
+
+- Signed speed, 0.1 km/h: reverse, zero, forward; missing is invalid. No physical upper bound is assumed.
+- Ignition, one code: OFF permits; ON or ACC inhibits; unknown or absent is invalid.
+- Gear, one code: P permits; D, N or R inhibits; unknown or absent is invalid.
+- SOC, 0.1 percentage point: below 0% invalid; 0% through 30% inhibits; above 30% through 100% permits; above 100% invalid. Missing is invalid.
+- Validity, one flag: true, false or absent. A false or absent flag invalidates the entire sample.
+- Sample presence, one 50 ms slot: available or missing at the deadline. The 100 ms limit is a response criterion, not an extra guard.
+- Prior approval, one Boolean: start false for acceptance and true for rejection to expose stale approval.
+<<<
+
+[[SECTION]]
+TITLE: Equivalence classes
+
+[TEST_CASE]
+UID: OTA-TC-001
+TITLE: All guards satisfied
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-002
+TITLE: Driving forward
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 45 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-003
+TITLE: Reversing
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: -5 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-004
+TITLE: Ignition on
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: ON; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-005
+TITLE: Accessory mode
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: ACC; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-006
+TITLE: Drive selected
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: D; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-007
+TITLE: Reverse selected
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: R; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-008
+TITLE: Neutral selected
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: N; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-009
+TITLE: Low charge
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 15%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-010
+TITLE: Negative SOC
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: -5%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-011
+TITLE: Excess SOC
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 105%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-012
+TITLE: Invalid source flag
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 70%; valid: false.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-013
+TITLE: Unknown gear
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: X; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-014
+TITLE: Unknown ignition
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: X; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-015
+TITLE: Missing speed
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: missing; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-016
+TITLE: Missing ignition
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: missing; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-017
+TITLE: Missing gear
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: missing; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-018
+TITLE: Missing SOC
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: missing; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-019
+TITLE: Missing validity flag
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 70%; valid: missing.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-020
+TITLE: Missing vehicle state
+METHOD: EquivalenceClass
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+No vehicleState at t = 0, 50, 100, 150 or 200 ms.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each missed deadline.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Boundary values
+
+[TEST_CASE]
+UID: OTA-TC-021
+TITLE: Speed at -0.1 km/h
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: -0.1 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-022
+TITLE: Speed at 0.0 km/h
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0.0 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-023
+TITLE: Speed at 0.1 km/h
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0.1 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-024
+TITLE: Charge at -0.1%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: -0.1%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[TEST_CASE]
+UID: OTA-TC-025
+TITLE: Charge at 0.0%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 0.0%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-026
+TITLE: Charge at 0.1%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 0.1%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-027
+TITLE: Charge at 29.9%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 29.9%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-028
+TITLE: Charge at 30.0%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 30.0%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-029
+TITLE: Charge at 30.1%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 30.1%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-030
+TITLE: Charge at 99.9%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 99.9%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-031
+TITLE: Charge at 100.0%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 100.0%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-032
+TITLE: Charge at 100.1%
+METHOD: BoundaryValue
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 100.1%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Pairwise installation decisions
+
+[TEXT]
+STATEMENT: >>>
+A parked vehicle requests update readiness as motion, power mode, transmission and charge vary.
+
+Logical scenario: speed is stationary, forward or reverse; ignition is OFF, ON or ACC; gear is P, D or R; SOC is above, at or below 30%. All signals are valid. Neutral and invalid codes are covered separately. The L9 array covers every pair of levels in each of the six column pairs with nine rows instead of 81. It does not cover every higher-order combination.
+
+Speed is in km/h and SOC in percent.
+
+== ===== ======== ==== ==== ========
+ID Speed Ignition Gear SOC  Expected
+== ===== ======== ==== ==== ========
+1  0     OFF      P    70   true
+2  0     ON       D    30   false
+3  0     ACC      R    15   false
+4  5     OFF      D    15   false
+5  5     ON       R    70   false
+6  5     ACC      P    30   false
+7  -5    OFF      R    30   false
+8  -5    ON       P    15   false
+9  -5    ACC      D    70   false
+== ===== ======== ==== ==== ========
+<<<
+
+[TEST_CASE]
+UID: OTA-TC-033
+TITLE: L9 row 1
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = false (0 km/h, OFF, P, 20% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: OFF; gear: P; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = true within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+
+[TEST_CASE]
+UID: OTA-TC-034
+TITLE: L9 row 2
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: ON; gear: D; SOC: 30%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-035
+TITLE: L9 row 3
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 0 km/h; ignition: ACC; gear: R; SOC: 15%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-036
+TITLE: L9 row 4
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 5 km/h; ignition: OFF; gear: D; SOC: 15%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-037
+TITLE: L9 row 5
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 5 km/h; ignition: ON; gear: R; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[TEST_CASE]
+UID: OTA-TC-038
+TITLE: L9 row 6
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: 5 km/h; ignition: ACC; gear: P; SOC: 30%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-039
+TITLE: L9 row 7
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: -5 km/h; ignition: OFF; gear: R; SOC: 30%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-040
+TITLE: L9 row 8
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: -5 km/h; ignition: ON; gear: P; SOC: 15%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-041
+TITLE: L9 row 9
+METHOD: Pairwise
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Speed: -5 km/h; ignition: ACC; gear: D; SOC: 70%; valid: true.
+<<<
+EXPECTED: >>>
+UpdateController receives safeToInstall = false within 100 ms of each sample receipt.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Decision transitions
+
+[TEST_CASE]
+UID: OTA-TC-042
+TITLE: Low charge, partial recovery and full recovery
+METHOD: Scenario
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Valid samples every 50 ms, speed 0 km/h and ignition OFF. At 0 ms set SOC 30.0% and gear P. At 200 ms set SOC 30.1% and gear D. At 400 ms select P. Hold to 600 ms.
+<<<
+EXPECTED: >>>
+At UpdateController safeToInstall becomes false by 100 ms, remains false until the 400 ms sample, then becomes true by 500 ms and stays true through 600 ms. Charge recovery alone must not restore approval.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+- TYPE: Parent
+  VALUE: OTA-SYS-018
+- TYPE: Parent
+  VALUE: OTA-SYS-019
+
+[TEST_CASE]
+UID: OTA-TC-043
+TITLE: Lose and restore vehicle state
+METHOD: Scenario
+PRECONDITION: >>>
+Installation pending; prior safeToInstall = true (0 km/h, OFF, P, 70% SOC, valid).
+<<<
+INPUT: >>>
+Omit samples at 0, 50, 100 and 150 ms. From 200 through 400 ms send valid samples every 50 ms: 0 km/h, OFF, P, SOC 70%.
+<<<
+EXPECTED: >>>
+UpdateController receives false by 100 ms from the first missed deadline. No true decision before restoration at 200 ms. A fresh true decision arrives by 300 ms and remains true through 400 ms.
+<<<
+ENVIRONMENT: SiL
+RELATIONS:
+- TYPE: Parent
+  VALUE: OTA-SYS-017
+- TYPE: Parent
+  VALUE: OTA-SYS-020
+
+[[/SECTION]]

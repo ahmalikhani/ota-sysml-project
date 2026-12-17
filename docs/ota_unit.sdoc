@@ -95,7 +95,7 @@ STATEMENT: >>>
 The validate_state function shall return invalid within 20 ms for a missing sample, a missing required field, a failed validity flag or a battery SOC outside 0% to 100%.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. SOC is a percentage; the endpoints are representable.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. SOC is a percentage; the endpoints are representable.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -109,7 +109,7 @@ STATEMENT: >>>
 The parked_guard function shall return true exactly for a valid sample with speed = 0 km/h, gear Park and ignition OFF within 10 ms.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. Half the guard budget checks motion and controls. Zero means stationary.
+Team-agreed course baseline; engineering assumptions, not measured limits. Half the guard budget checks motion and controls. Zero means stationary.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -123,7 +123,7 @@ STATEMENT: >>>
 The charge_guard function shall return true exactly for a valid sample with SOC > 30% within 10 ms.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin. The remaining half of the guard budget covers the SOC decision.
+Team-agreed course baseline; engineering assumptions, not measured limits. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin. The remaining half of the guard budget covers the SOC decision.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -137,7 +137,7 @@ STATEMENT: >>>
 The publish_safety function shall deliver the logical AND of both current guard results to UpdateController within 40 ms, mapping missing results to false.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. The publication budget allows 20 ms for queuing and 20 ms for delivery.
+Team-agreed course baseline; engineering assumptions, not measured limits. The publication budget allows 20 ms for queuing and 20 ms for delivery.
 <<<
 VERIFICATION: Test
 RELATIONS:

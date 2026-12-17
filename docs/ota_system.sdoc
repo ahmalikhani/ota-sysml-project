@@ -196,7 +196,7 @@ STATEMENT: >>>
 When verification starts, SecurityVerifier shall report a verification verdict to UpdateController within verifyTime = 5 s, treating a missing verdict at the deadline as failure.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. For a proposed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
+Team-agreed course baseline; engineering assumptions, not measured limits. For a assumed 100 MB maximum test image at an assumed 25 MB/s, reading and hashing take 4 s. Allow 1 s for signature checking and reporting. Confirm on target hardware.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -243,7 +243,7 @@ STATEMENT: >>>
 When a valid vehicleState reports speed = 0 km/h, ignition OFF, gear Park and battery SOC > 30%, SafetyMonitor shall provide safeToInstall = true to UpdateController within 100 ms of receipt.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The four criteria implement OTA-STK-019.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. The four criteria implement OTA-STK-019.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -257,7 +257,7 @@ STATEMENT: >>>
 If a valid vehicleState reports nonzero speed, ignition other than OFF, gear other than Park or battery SOC <= 30%, then SafetyMonitor shall provide safeToInstall = false to UpdateController within 100 ms of receipt.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Any failed guard revokes prior approval. The SOC boundary follows OTA-SYS-019.
+Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. Any failed guard revokes prior approval. The SOC boundary follows OTA-SYS-019.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -268,10 +268,10 @@ RELATIONS:
 UID: OTA-SYS-019
 TITLE: Block installation at or below the SOC threshold
 STATEMENT: >>>
-If battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall revoke installation approval and keep safeToInstall false until a new valid sample passes every condition in OTA-SYS-017.
+If valid battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall deliver safeToInstall = false to UpdateController within 100 ms of receipt and keep approval false until a new valid sample passes all OTA-SYS-017 guards.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
+Changed in Practical 5: "If battery SOC is at or below minBatterySOC = 30%, then SafetyMonitor shall revoke installation approval and keep safeToInstall false until a new valid sample passes every condition in OTA-SYS-017." Align revocation timing with SYS-018 and distinguish valid low charge from invalid data. Team-agreed course baseline; engineering assumptions, not measured limits. A nominal 20% reserve plus a 10 percentage point allowance for installation and recovery gives a 30% boundary. These are assumptions, not measured energy consumption. Equality is blocked to keep a positive margin.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -282,10 +282,10 @@ RELATIONS:
 UID: OTA-SYS-020
 TITLE: Report unavailable vehicle state
 STATEMENT: >>>
-If vehicleState is missing at an expected sample deadline or any required field is absent or invalid, then SafetyMonitor shall send safeToInstall = false within 100 ms of that deadline or invalid sample receipt.
+If vehicleState is missing at a 50 ms sample deadline or invalid, then SafetyMonitor shall deliver safeToInstall = false to UpdateController within 100 ms of the missed deadline or invalid sample receipt.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. A prior true value cannot stand in for a missing sample.
+Changed in Practical 5: "If vehicleState is missing at an expected sample deadline or any required field is absent or invalid, then SafetyMonitor shall send safeToInstall = false within 100 ms of that deadline or invalid sample receipt." Invalid means any missing speed, ignition, gear or SOC, an absent or false validity flag, an unknown ignition or gear code, or SOC outside 0% to 100%. Valid ignition codes: OFF, ON, ACC. Valid gear codes: P, D, R, N. Speed is signed; reverse is nonzero. The 50 ms deadline follows the agreed sampling cadence. Team-agreed course baseline; engineering assumptions, not measured limits. A 100 ms response target allows two assumed 50 ms scheduler periods. Allocate 20 ms to input validation, 20 ms to guard evaluation, 40 ms to publication and 20 ms to scheduling jitter. A prior true value cannot stand in for a missing sample.
 <<<
 VERIFICATION: Test
 RELATIONS:
@@ -591,7 +591,7 @@ STATEMENT: >>>
 When recovery starts, RecoveryManager shall report success or failure to UpdateController within recoveryTimeout = 120 s, reporting failure if recovery is incomplete at the deadline.
 <<<
 RATIONALE: >>>
-Proposed course baseline, pending team agreement. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
+Team-agreed course baseline; engineering assumptions, not measured limits. Allow 60 s for fallback selection and restart, 45 s for health checks and 15 s for reporting. This assumes a local known-good image, not a full download or reflash.
 <<<
 VERIFICATION: Test
 RELATIONS:
